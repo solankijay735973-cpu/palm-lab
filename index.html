@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -25,10 +24,10 @@
       --line: rgba(154, 119, 57, .20);
       --serif: "Italiana", Georgia, serif;
       --sans: "Manrope", sans-serif;
-      --playful: "Bricolage Grotesque", sans-serif;
     }
 
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -53,6 +52,7 @@
     }
 
     button, input { font: inherit; }
+
     button { cursor: pointer; }
 
     nav {
@@ -278,7 +278,6 @@
       border-radius: 50%;
       background: rgba(232, 199, 126, .22);
       filter: blur(35px);
-      pointer-events: none;
     }
 
     .upload-symbol {
@@ -422,40 +421,6 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* CAMERA */
-
-    .camera-panel {
-      display: none;
-      margin-top: 25px;
-      padding-top: 25px;
-      border-top: 1px solid var(--line);
-    }
-
-    .camera-panel video {
-      width: 100%;
-      max-height: 430px;
-      display: block;
-      background: #201d18;
-      object-fit: contain;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-    }
-
-    .camera-message {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      margin: 12px 0;
-    }
-
-    .camera-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
     /* READING RESULTS */
 
     #readingResult {
@@ -488,7 +453,7 @@
       text-align: center;
     }
 
-    #readingResult > h2 {
+    #readingResult h2 {
       font-family: var(--serif);
       font-size: clamp(42px, 6vw, 58px);
       font-weight: 400;
@@ -508,7 +473,7 @@
     #readingText {
       color: #49443b;
       font-family: "DM Sans", sans-serif;
-      font-size: 18px;
+      font-size: 15px;
       line-height: 1.95;
       overflow-wrap: anywhere;
     }
@@ -517,48 +482,45 @@
     #readingText h2,
     #readingText h3,
     #readingText h4 {
-      font-family: var(--playful);
+      font-family: var(--serif);
       color: #8b672e;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -.035em;
-      margin: 35px 0 16px;
-      transform: rotate(-1deg);
-      transform-origin: left center;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 30px 0 12px;
     }
 
-    #readingText h1 { font-size: 39px; }
-    #readingText h2 { font-size: 36px; text-align: left; }
-    #readingText h3 { font-size: 31px; }
-    #readingText h4 { font-size: 27px; }
+    #readingText h1 { font-size: 34px; }
+    #readingText h2 { font-size: 31px; text-align: left; }
+    #readingText h3 { font-size: 27px; }
+    #readingText h4 { font-size: 23px; }
 
-    #readingText p { margin: 0 0 22px; }
+    #readingText p { margin: 0 0 18px; }
 
     #readingText strong {
       color: #6d5128;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     #readingText ul,
     #readingText ol {
-      padding-left: 27px;
-      margin: 12px 0 25px;
+      padding-left: 25px;
+      margin: 10px 0 22px;
     }
 
     #readingText li {
       padding-left: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
     }
 
     #readingText li::marker { color: var(--gold); }
 
     #readingText blockquote {
-      margin: 28px 0;
-      padding: 20px 24px;
-      border-left: 3px solid var(--gold);
+      margin: 25px 0;
+      padding: 18px 22px;
+      border-left: 2px solid var(--gold);
       background: #faf6ed;
       color: #766447;
-      border-radius: 0 8px 8px 0;
     }
 
     .result-divider {
@@ -575,18 +537,6 @@
       font-size: 10px;
       line-height: 1.9;
       text-align: center;
-    }
-
-    .error-message {
-      display: none;
-      margin-top: 20px;
-      padding: 14px 16px;
-      background: #fff3ed;
-      border: 1px solid #e9c3ae;
-      color: #8a422b;
-      font-size: 12px;
-      line-height: 1.7;
-      text-align: left;
     }
 
     .tips {
@@ -637,6 +587,7 @@
       }
 
       .navtag { font-size: 8px; }
+
       main { width: calc(100% - 36px); }
 
       .hero {
@@ -646,13 +597,12 @@
         gap: 5px;
       }
 
-      .intro {
-        margin-left: auto;
-        margin-right: auto;
-      }
+      .intro { margin-left: auto; margin-right: auto; }
 
       .hero-art { height: 300px; }
+
       .gold-orb { width: 220px; height: 220px; }
+
       .orb-ring { width: 290px; height: 115px; }
       .orb-ring.two { width: 315px; height: 140px; }
 
@@ -664,6 +614,7 @@
       }
 
       .upload-card { padding: 28px 18px; }
+
       .upload-section { padding: 60px 0 70px; }
 
       #readingResult {
@@ -671,15 +622,11 @@
         margin-bottom: 65px;
       }
 
-      #readingText { font-size: 17px; }
-      #readingText h1 { font-size: 34px; }
-      #readingText h2 { font-size: 32px; }
-      #readingText h3 { font-size: 28px; }
-      #readingText h4 { font-size: 25px; }
+      #readingText { font-size: 14px; }
 
       .tips { padding: 25px 20px; }
+
       .tips-grid { grid-template-columns: 1fr; gap: 10px; }
-      .btn { padding: 0 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -754,20 +701,6 @@
           <button class="btn" id="cameraButton" type="button">OPEN CAMERA ↗</button>
         </div>
 
-        <div class="camera-panel" id="cameraPanel">
-          <video id="cameraVideo" autoplay playsinline muted></video>
-          <p class="camera-message" id="cameraMessage">
-            Position your open palm inside the camera view.
-          </p>
-          <div class="camera-actions">
-            <button class="btn" id="captureButton" type="button">CAPTURE PHOTO</button>
-            <button class="btn secondary" id="switchCameraButton" type="button" hidden>SWITCH CAMERA</button>
-            <button class="btn secondary" id="closeCameraButton" type="button">CLOSE CAMERA</button>
-          </div>
-        </div>
-
-        <canvas id="cameraCanvas" hidden></canvas>
-
         <div class="preview" id="preview">
           <img id="previewImage" alt="Preview of your palm photograph">
           <div class="preview-status">✦ &nbsp; YOUR PHOTO IS READY</div>
@@ -785,8 +718,6 @@
           <div class="loader"></div>
           READING THE DETAILS OF YOUR PALM...
         </div>
-
-        <div class="error-message" id="errorMessage" role="alert"></div>
 
       </div>
     </section>
@@ -808,4 +739,72 @@
       </p>
     </section>
 
-   
+    <section class="tips">
+      <h3>For the best reading.</h3>
+      <div class="tips-grid">
+        <div class="tip"><span>✦</span> Use bright, even lighting.</div>
+        <div class="tip"><span>✦</span> Show your complete palm and wrist.</div>
+        <div class="tip"><span>✦</span> Keep your fingers slightly separated.</div>
+        <div class="tip"><span>✦</span> Keep the camera focused and avoid blur.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    const previewImage = document.getElementById('previewImage');
+    const scanStatus = document.getElementById('scanStatus');
+    const analyzeButton = document.getElementById('analyzeButton');
+    const readingResult = document.getElementById('readingResult');
+    const readingText = document.getElementById('readingText');
+    const dropArea = document.getElementById('dropArea');
+
+    let selectedFile = null;
+    let previewUrl = null;
+
+    function showImage(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        alert('Please choose a valid image.');
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Please choose an image smaller than 5 MB.');
+        return;
+      }
+
+      selectedFile = file;
+
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+
+      previewUrl = URL.createObjectURL(file);
+      previewImage.src = previewUrl;
+
+      preview.style.display = 'block';
+      scanStatus.style.display = 'none';
+      readingResult.style.display = 'none';
+
+      preview.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    }
+
+    fileInput.addEventListener('change', event => {
+      if (event.target.files[0]) {
+        showImage(event.target.files[0]);
+      }
+    });
+
+    document.getElementById('cameraButton').addEventListener('click', () => {
+      const cameraInput = document.createElement('input');
+      cameraInput.type = 'file';
+      cameraInput.accep
