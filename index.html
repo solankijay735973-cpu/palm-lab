@@ -55,12 +55,32 @@ h1 span{color:var(--gold);font-style:italic}
 }
 .btn.secondary{background:transparent;color:var(--gold)}
 .btn:hover{box-shadow:0 0 25px #d5b36b33;transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
 input[type=file]{display:none}
 .preview{display:none;margin-top:25px}
 .preview img{max-width:100%;max-height:340px;object-fit:contain;border:1px solid #75603b}
 .preview p{font-size:11px;color:var(--gold);margin:12px}
 #scanStatus{display:none;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:24px}
 .loader{width:28px;height:28px;border:2px solid #4e4028;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:15px auto}
+#readingResult{
+  display:none;max-width:700px;margin:35px auto 0;
+  padding:30px 25px;text-align:left;
+  border:1px solid rgba(213,179,107,.4);
+  background:linear-gradient(145deg,#11100d,#090908);
+}
+#readingResult h2{
+  font:32px 'Cormorant Garamond';color:var(--gold2);
+  margin-bottom:20px;text-align:center;
+}
+#readingText{
+  color:var(--white);font-size:13px;line-height:2;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.disclaimer{
+  color:var(--muted);font-size:10px;line-height:1.8;
+  margin-top:22px;padding-top:15px;
+  border-top:1px solid #302718;
+}
 .tips{max-width:570px;margin:35px auto 0;text-align:left}
 .tips h3{font:23px 'Cormorant Garamond';color:var(--gold);margin-bottom:15px}
 .tips p{font-size:11px;line-height:2;color:var(--muted);margin:6px 0}
@@ -72,6 +92,7 @@ footer{border-top:1px solid #302718;text-align:center;padding:22px;color:#746b5b
  main{padding:55px 17px}
  .panel{padding:26px 15px}
  .btn{width:100%}
+ #readingResult{padding:24px 17px}
 }
 </style>
 </head>
@@ -108,10 +129,16 @@ footer{border-top:1px solid #302718;text-align:center;padding:22px;color:#746b5b
       <button class="btn secondary" id="changeButton">CHANGE PHOTO</button>
     </div>
 
-    <div id="scanStatus">
+    <div id="scanStatus" role="status" aria-live="polite">
       <div class="loader"></div>
-      PREPARING YOUR PALM SCAN...
+      ANALYSING YOUR PALM. PLEASE WAIT...
     </div>
+  </section>
+
+  <section id="readingResult" aria-live="polite">
+    <h2>Your Palm Reading</h2>
+    <div id="readingText"></div>
+    <p class="disclaimer">Palmistry is a cultural and entertainment tradition, not a scientifically proven method of understanding personality or predicting the future. This reading is for entertainment only.</p>
   </section>
 
   <section class="tips">
@@ -130,36 +157,44 @@ const fileInput = document.getElementById('fileInput');
 const preview = document.getElementById('preview');
 const previewImage = document.getElementById('previewImage');
 const scanStatus = document.getElementById('scanStatus');
+const analyzeButton = document.getElementById('analyzeButton');
+const readingResult = document.getElementById('readingResult');
+const readingText = document.getElementById('readingText');
+
 let selectedFile = null;
-let cameraStream = null;
 
 function showImage(file) {
   if (!file || !file.type.startsWith('image/')) {
     alert('Please choose a valid image.');
     return;
   }
-  if (file.size > 12 * 1024 * 1024) {
-    alert('Please choose an image smaller than 12 MB.');
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert('Please choose an image smaller than 5 MB.');
     return;
   }
+
   selectedFile = file;
   previewImage.src = URL.createObjectURL(file);
   preview.style.display = 'block';
   scanStatus.style.display = 'none';
+  readingResult.style.display = 'none';
 }
 
 fileInput.addEventListener('change', e => {
   if (e.target.files[0]) showImage(e.target.files[0]);
 });
 
-document.getElementById('cameraButton').addEventListener('click', async () => {
+document.getElementById('cameraButton').addEventListener('click', () => {
   const cameraInput = document.createElement('input');
   cameraInput.type = 'file';
   cameraInput.accept = 'image/*';
   cameraInput.setAttribute('capture', 'environment');
+
   cameraInput.addEventListener('change', e => {
     if (e.target.files[0]) showImage(e.target.files[0]);
   });
+
   cameraInput.click();
 });
 
@@ -167,12 +202,48 @@ document.getElementById('changeButton').addEventListener('click', () => {
   fileInput.click();
 });
 
-document.getElementById('analyzeButton').addEventListener('click', () => {
-  if (!selectedFile) return;
+analyzeButton.addEventListener('click', async () => {
+  if (!selectedFile) {
+    alert('Please choose a palm photo first.');
+    return;
+  }
+
+  analyzeButton.disabled = true;
+  analyzeButton.textContent = 'ANALYSING...';
   scanStatus.style.display = 'block';
+  readingResult.style.display = 'none';
   scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
-  alert('Your photo is ready. The AI palm analysis engine is the next feature we will connect.');
-  scanStatus.style.display = 'none';
+
+  try {
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Analysis failed. Please try again.');
+    }
+
+    readingText.textContent =
+      typeof data.reading === 'string'
+        ? data.reading
+        : JSON.stringify(data.reading, null, 2);
+
+    readingResult.style.display = 'block';
+    readingResult.scrollIntoView({behavior:'smooth',block:'start'});
+
+  } catch (error) {
+    alert(error.message || 'Something went wrong. Please try again.');
+  } finally {
+    scanStatus.style.display = 'none';
+    analyzeButton.disabled = false;
+    analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
+  }
 });
 </script>
 </body>
