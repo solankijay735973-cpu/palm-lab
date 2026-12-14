@@ -4,378 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PALM LAB — Your Palm. Your Mystery.</title>
-<meta name="description" content="Discover the story written in your palm. Welcome to Palm Lab.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>PALM LAB — Discover Your Palm</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --black: #080807;
-  --gold: #d5b36b;
-  --light-gold: #f2d99b;
-  --muted: #a49a85;
-  --white: #f5f0e7;
+  --bg:#080807;
+  --gold:#d5b36b;
+  --gold2:#f2d99b;
+  --white:#f5f0e7;
+  --muted:#a49a85;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;min-height:100vh;
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .15;
-  background-image: radial-gradient(#d5b36b 0.5px, transparent 0.5px);
-  background-size: 30px 30px;
+nav{
+  height:78px;padding:0 8%;display:flex;
+  align-items:center;justify-content:space-between;
+  border-bottom:1px solid #302718;
 }
-
-nav {
-  height: 90px;
-  padding: 0 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(213,179,107,.14);
-  position: relative;
-  z-index: 2;
+.logo{display:flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:5px;font-size:14px;font-weight:600}
+.mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:24px 'Cormorant Garamond'}
+.navtag{font-size:9px;letter-spacing:3px;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:65px 24px 80px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:20px}
+h1{font:400 clamp(48px,8vw,76px)/.98 'Cormorant Garamond';}
+h1 span{color:var(--gold);font-style:italic}
+.intro{max-width:490px;margin:22px auto 38px;color:var(--muted);font-size:13px;line-height:2}
+.panel{
+  max-width:570px;margin:auto;padding:32px 24px;
+  border:1px solid rgba(213,179,107,.35);
+  background:linear-gradient(145deg,#11100d,#090908);
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 15px;
-  font-weight: 600;
+.panel-title{font:30px 'Cormorant Garamond';color:var(--gold2)}
+.panel-sub{font-size:11px;color:var(--muted);margin:9px 0 24px;line-height:1.8}
+.upload-area{
+  border:1px dashed #75603b;padding:30px 15px;
+  min-height:180px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:12px;
 }
-
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  letter-spacing: 0;
+.hand-icon{font-size:43px;color:var(--gold)}
+.upload-area p{font-size:11px;color:var(--muted);line-height:1.8}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{
+  padding:16px 23px;border:1px solid var(--gold);
+  background:var(--gold);color:#100e09;
+  font:600 10px 'DM Sans';letter-spacing:2px;
+  cursor:pointer;transition:.3s;
 }
-
-.nav-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--muted);
-}
-
-main {
-  min-height: calc(100vh - 90px);
-  padding: 65px 7% 45px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  max-width: 1500px;
-  margin: auto;
-}
-
-.content {
-  position: relative;
-  z-index: 1;
-  padding-left: 5%;
-  animation: fadeUp 1.2s ease both;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 28px;
-}
-
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(58px, 7vw, 100px);
-  font-weight: 400;
-  line-height: .95;
-  letter-spacing: -2px;
-}
-
-h1 span {
-  color: var(--gold);
-  font-style: italic;
-}
-
-.description {
-  max-width: 390px;
-  margin-top: 30px;
-  color: #aaa397;
-  font-size: 13px;
-  line-height: 2;
-  font-weight: 300;
-}
-
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 42px;
-  padding: 18px 28px;
-  border: 1px solid var(--gold);
-  background: transparent;
-  color: var(--gold);
-  font-size: 10px;
-  font-family: inherit;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: .35s ease;
-}
-
-.cta:hover {
-  background: var(--gold);
-  color: var(--black);
-  box-shadow: 0 0 35px rgba(213,179,107,.2);
-}
-
-.cta span { font-size: 17px; }
-
-.note {
-  margin-top: 24px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #6e685c;
-}
-
-.visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  min-height: 550px;
-  perspective: 1000px;
-}
-
-.orbit {
-  position: absolute;
-  width: min(90%, 490px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(213,179,107,.18);
-  border-radius: 50%;
-  animation: rotate 35s linear infinite;
-}
-
-.orbit::before, .orbit::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(213,179,107,.12);
-  border-radius: 50%;
-}
-
-.orbit::before { inset: 35px; }
-.orbit::after { inset: 70px; }
-
-.orbit-dot {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--light-gold);
-  border-radius: 50%;
-  top: 16%;
-  left: 18%;
-  box-shadow: 0 0 15px var(--gold);
-}
-
-.hand-wrap {
-  position: relative;
-  z-index: 1;
-  animation: float 5s ease-in-out infinite;
-  filter: drop-shadow(0 15px 45px rgba(213,179,107,.18));
-}
-
-.hand {
-  width: min(76vw, 360px);
-  height: auto;
-  overflow: visible;
-}
-
-.hand path {
-  fill: url(#goldGradient);
-  stroke: #f2d99b;
-  stroke-width: 1.1;
-  stroke-linejoin: round;
-}
-
-.hand .line {
-  fill: none;
-  stroke: #755322;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: .85;
-}
-
-.hand .fine {
-  fill: none;
-  stroke: #f8dfaa;
-  stroke-width: .8;
-  opacity: .8;
-}
-
-.visual-label {
-  position: absolute;
-  bottom: 25px;
-  color: #83765e;
-  font-size: 9px;
-  letter-spacing: 4px;
-}
-
-footer {
-  border-top: 1px solid rgba(213,179,107,.12);
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  color: #696255;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width: 800px) {
-  nav { height: 75px; padding: 0 7%; }
-  main {
-    grid-template-columns: 1fr;
-    padding: 65px 7% 30px;
-    text-align: center;
-  }
-  .content { padding: 0; }
-  .description { margin-left: auto; margin-right: auto; }
-  .visual { min-height: 440px; margin-top: 15px; }
-  .hand { width: min(75vw, 300px); }
-  .orbit { width: min(85vw, 390px); }
-  footer { gap: 15px; flex-wrap: wrap; justify-content: center; }
+.btn.secondary{background:transparent;color:var(--gold)}
+.btn:hover{box-shadow:0 0 25px #d5b36b33;transform:translateY(-2px)}
+input[type=file]{display:none}
+.preview{display:none;margin-top:25px}
+.preview img{max-width:100%;max-height:340px;object-fit:contain;border:1px solid #75603b}
+.preview p{font-size:11px;color:var(--gold);margin:12px}
+#scanStatus{display:none;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:24px}
+.loader{width:28px;height:28px;border:2px solid #4e4028;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:15px auto}
+.tips{max-width:570px;margin:35px auto 0;text-align:left}
+.tips h3{font:23px 'Cormorant Garamond';color:var(--gold);margin-bottom:15px}
+.tips p{font-size:11px;line-height:2;color:var(--muted);margin:6px 0}
+footer{border-top:1px solid #302718;text-align:center;padding:22px;color:#746b5b;font-size:9px;letter-spacing:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+ nav{padding:0 6%;height:70px}
+ .navtag{font-size:8px}
+ main{padding:55px 17px}
+ .panel{padding:26px 15px}
+ .btn{width:100%}
 }
 </style>
 </head>
-
 <body>
-
 <nav>
-  <div class="logo">
-    <div class="logo-mark">P</div>
-    PALM LAB
-  </div>
-  <div class="nav-label">THE ART OF DISCOVERY</div>
+  <div class="logo"><div class="mark">P</div> PALM LAB</div>
+  <div class="navtag">THE ART OF DISCOVERY</div>
 </nav>
 
 <main>
-  <section class="content">
-    <div class="eyebrow">✦ &nbsp; AN EXPERIENCE BEYOND THE ORDINARY</div>
+  <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>
+  <h1>Let's read<br><span>your palm.</span></h1>
+  <p class="intro">Place your palm in the spotlight. Upload a photograph or capture one directly with your camera to begin your personal palmistry experience.</p>
 
-    <h1>Your palm.<br>Your <span>mystery.</span></h1>
+  <section class="panel">
+    <div class="panel-title">Your palm, please.</div>
+    <p class="panel-sub">Choose a clear photograph of your open palm.<br>Keep your fingers naturally separated.</p>
 
-    <p class="description">
-      Every line has a story. Explore the art of palmistry
-      through a beautifully personal journey of discovery.
-    </p>
-
-    <button class="cta" onclick="startScan()">
-      SCAN YOUR PALM <span>↗</span>
-    </button>
-
-    <p class="note">A MOMENT OF CURIOSITY. A WORLD OF POSSIBILITY.</p>
-  </section>
-
-  <section class="visual">
-    <div class="orbit"><div class="orbit-dot"></div></div>
-
-    <div class="hand-wrap">
-      <svg class="hand" viewBox="0 0 300 430" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff0bd"/>
-            <stop offset="35%" stop-color="#d8b36b"/>
-            <stop offset="65%" stop-color="#a87932"/>
-            <stop offset="100%" stop-color="#f2d99b"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Stylized golden palm -->
-        <path d="M105 392
-        C91 365 76 342 66 316
-        C54 285 49 257 43 226
-        C39 206 28 194 20 175
-        C12 158 12 141 22 136
-        C33 131 41 144 49 160
-        L77 213
-        L65 98
-        C63 78 65 64 77 62
-        C90 60 94 76 96 94
-        L111 192
-        L107 48
-        C107 26 111 12 125 12
-        C140 12 144 27 144 47
-        L151 188
-        L161 72
-        C163 51 170 41 182 44
-        C195 47 196 61 194 80
-        L181 205
-        L205 119
-        C211 100 220 93 232 99
-        C245 105 243 120 237 138
-        L209 246
-        C202 276 202 307 215 340
-        L231 392 Z"/>
-
-        <!-- Palmistry lines -->
-        <path class="line" d="M73 245 C108 221 145 215 184 230"/>
-        <path class="line" d="M83 275 C121 255 158 260 198 282"/>
-        <path class="line" d="M111 194 C119 229 135 254 154 278"/>
-        <path class="line" d="M154 188 C157 221 173 248 188 266"/>
-        <path class="fine" d="M94 294 Q138 315 183 299"/>
-        <path class="fine" d="M97 316 Q140 338 191 321"/>
-        <path class="fine" d="M117 223 Q140 238 169 232"/>
-        <path class="fine" d="M125 284 Q145 294 165 288"/>
-      </svg>
+    <div class="upload-area" id="dropArea">
+      <div class="hand-icon">✧</div>
+      <p>YOUR PALM PHOTO<br>JPG, PNG OR WEBP</p>
+      <label for="fileInput" class="btn secondary">CHOOSE PHOTO</label>
+      <input type="file" id="fileInput" accept="image/*">
     </div>
 
-    <div class="visual-label">✦ &nbsp; READ BETWEEN THE LINES &nbsp; ✦</div>
+    <div class="actions">
+      <button class="btn" id="cameraButton">OPEN CAMERA ↗</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <img id="previewImage" alt="Your uploaded palm">
+      <p>PHOTO READY</p>
+      <button class="btn" id="analyzeButton">BEGIN PALM ANALYSIS ↗</button>
+      <button class="btn secondary" id="changeButton">CHANGE PHOTO</button>
+    </div>
+
+    <div id="scanStatus">
+      <div class="loader"></div>
+      PREPARING YOUR PALM SCAN...
+    </div>
+  </section>
+
+  <section class="tips">
+    <h3>For the best reading</h3>
+    <p>✦ &nbsp; Use bright, even lighting.</p>
+    <p>✦ &nbsp; Show your complete palm and wrist.</p>
+    <p>✦ &nbsp; Keep fingers slightly separated.</p>
+    <p>✦ &nbsp; Keep the camera focused and avoid blurry images.</p>
   </section>
 </main>
 
-<footer>
-  <span>PALM LAB © 2026</span>
-  <span>MADE FOR THE CURIOUS</span>
-</footer>
+<footer>PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS</footer>
 
 <script>
-function startScan() {
-  alert("Your palm journey is coming soon. Stay curious.");
-}
-</script>
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const previewImage = document.getElementById('previewImage');
+const scanStatus = document.getElementById('scanStatus');
+let selectedFile = null;
+let cameraStream = null;
 
+function showImage(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    alert('Please choose a valid image.');
+    return;
+  }
+  if (file.size > 12 * 1024 * 1024) {
+    alert('Please choose an image smaller than 12 MB.');
+    return;
+  }
+  selectedFile = file;
+  previewImage.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+  scanStatus.style.display = 'none';
+}
+
+fileInput.addEventListener('change', e => {
+  if (e.target.files[0]) showImage(e.target.files[0]);
+});
+
+document.getElementById('cameraButton').addEventListener('click', async () => {
+  const cameraInput = document.createElement('input');
+  cameraInput.type = 'file';
+  cameraInput.accept = 'image/*';
+  cameraInput.setAttribute('capture', 'environment');
+  cameraInput.addEventListener('change', e => {
+    if (e.target.files[0]) showImage(e.target.files[0]);
+  });
+  cameraInput.click();
+});
+
+document.getElementById('changeButton').addEventListener('click', () => {
+  fileInput.click();
+});
+
+document.getElementById('analyzeButton').addEventListener('click', () => {
+  if (!selectedFile) return;
+  scanStatus.style.display = 'block';
+  scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
+  alert('Your photo is ready. The AI palm analysis engine is the next feature we will connect.');
+  scanStatus.style.display = 'none';
+});
+</script>
 </body>
 </html>
