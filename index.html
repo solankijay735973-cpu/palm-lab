@@ -1,1071 +1,447 @@
+<!DOCTYPE html>  <html lang="en">    <head>    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+<title>PALM LAB — Discover Your Palm</title>    
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">  <style>    
+:root {    
+  --bg:#080807;    
+  --gold:#d5b36b;    
+  --gold2:#f2d99b;    
+  --white:#f5f0e7;    
+  --muted:#a49a85;    
+}    *{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:var(--bg);
+color:var(--white);
+font-family:'DM Sans',sans-serif;
+min-height:100vh;
+}
+
+nav{
+height:78px;
+padding:0 8%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #302718;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--gold);
+letter-spacing:5px;
+font-size:14px;
+font-weight:600;
+}
+
+.mark{
+width:34px;
+height:34px;
+border:1px solid var(--gold);
+border-radius:50%;
+display:grid;
+place-items:center;
+font:24px 'Cormorant Garamond';
+}
+
+.navtag{
+font-size:9px;
+letter-spacing:3px;
+color:var(--muted);
+}
+
+main{
+max-width:1000px;
+margin:auto;
+padding:65px 24px 80px;
+text-align:center;
+}
+
+.eyebrow{
+font-size:10px;
+letter-spacing:5px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+h1{
+font:400 clamp(48px,8vw,76px)/.98 'Cormorant Garamond';
+}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100725">
-
-<title>PALM LAB — Enter Your Cosmic Journey</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg:#100725;
-  --bg2:#190b35;
-  --purple:#8b45ff;
-  --violet:#b45cff;
-  --pink:#ff45c8;
-  --cyan:#42eaff;
-  --gold:#ffd98a;
-  --white:#fff8ff;
-  --muted:#c0afd8;
-  --glass:rgba(34,15,66,.72);
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
-  position:relative;
-}
-
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(132,48,255,.32),transparent 42%),
-    radial-gradient(ellipse at 85% 25%,rgba(255,45,199,.20),transparent 40%),
-    radial-gradient(ellipse at 50% 85%,rgba(37,177,255,.20),transparent 45%),
-    linear-gradient(140deg,#100725,#1c0a3c 48%,#100725);
-  animation:nebula 12s ease-in-out infinite alternate;
-}
-
-body::after {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:10;
-  opacity:.16;
-  background-image:radial-gradient(#fff 0.7px,transparent .8px);
-  background-size:45px 45px;
-  mask-image:linear-gradient(to bottom,black,transparent 90%);
-}
-
-@keyframes nebula {
-  0% {filter:hue-rotate(0deg);transform:scale(1)}
-  100% {filter:hue-rotate(25deg);transform:scale(1.06)}
-}
-
-/* FLOATING COSMIC PARTICLES */
-
-.particles {
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:-1;
-}
-
-.particle {
-  position:absolute;
-  width:4px;
-  height:4px;
-  background:var(--cyan);
-  border-radius:50%;
-  box-shadow:0 0 12px var(--cyan);
-  animation:floatParticle linear infinite;
-}
-
-.particle:nth-child(1){left:8%;top:90%;animation-duration:17s}
-.particle:nth-child(2){left:19%;top:75%;animation-duration:22s;animation-delay:-5s;background:var(--pink);box-shadow:0 0 12px var(--pink)}
-.particle:nth-child(3){left:35%;top:95%;animation-duration:19s;animation-delay:-8s}
-.particle:nth-child(4){left:48%;top:80%;animation-duration:24s;animation-delay:-3s;background:var(--violet)}
-.particle:nth-child(5){left:62%;top:95%;animation-duration:18s;animation-delay:-10s;background:var(--pink)}
-.particle:nth-child(6){left:76%;top:88%;animation-duration:21s;animation-delay:-6s}
-.particle:nth-child(7){left:90%;top:92%;animation-duration:20s;animation-delay:-12s;background:var(--violet)}
-.particle:nth-child(8){left:28%;top:65%;animation-duration:25s;animation-delay:-15s}
-.particle:nth-child(9){left:84%;top:70%;animation-duration:23s;animation-delay:-7s;background:var(--pink)}
-.particle:nth-child(10){left:54%;top:90%;animation-duration:16s;animation-delay:-4s}
-
-@keyframes floatParticle {
-  0% {transform:translateY(0) translateX(0);opacity:0}
-  15% {opacity:.9}
-  85% {opacity:.7}
-  100% {transform:translateY(-110vh) translateX(35px);opacity:0}
-}
-
-/* NAVIGATION */
-
-nav {
-  width:100%;
-  height:82px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid rgba(190,125,255,.18);
-  background:rgba(15,5,35,.48);
-  backdrop-filter:blur(18px);
-  position:relative;
-  z-index:5;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-family:'Outfit',sans-serif;
-  font-size:15px;
-  font-weight:700;
-  letter-spacing:4px;
-  color:white;
-}
-
-.logo-mark {
-  width:39px;
-  height:39px;
-  display:grid;
-  place-items:center;
-  border:1px solid var(--cyan);
-  border-radius:50%;
-  color:var(--cyan);
-  font-size:22px;
-  box-shadow:0 0 15px rgba(66,234,255,.25);
-}
-
-.logo span {
-  color:var(--cyan);
-}
-
-.navtag {
-  font-size:9px;
-  letter-spacing:3px;
-  color:var(--muted);
-  text-align:right;
-}
-
-/* HERO */
-
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:55px 25px 90px;
-}
-
-.hero {
-  min-height:520px;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:20px;
-  position:relative;
-}
-
-.hero-content {
-  position:relative;
-  z-index:2;
-  text-align:left;
-}
-
-.eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:9px 15px;
-  border:1px solid rgba(66,234,255,.35);
-  border-radius:30px;
-  background:rgba(66,234,255,.07);
-  color:var(--cyan);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:2.5px;
-  margin-bottom:27px;
-  box-shadow:0 0 25px rgba(66,234,255,.08);
-}
-
-.live-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 12px var(--cyan);
-  animation:pulse 1.4s infinite;
-}
-
-@keyframes pulse {
-  0%,100% {opacity:1;transform:scale(1)}
-  50% {opacity:.4;transform:scale(.7)}
-}
-
-h1 {
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(52px,7vw,83px);
-  font-weight:700;
-  line-height:.98;
-  letter-spacing:-3px;
-  margin-bottom:20px;
-}
-
-h1 .line1 {
-  display:block;
-  color:white;
-}
-
-h1 .line2 {
-  display:block;
-  background:linear-gradient(95deg,#47eaff 0%,#c06aff 45%,#ff55cf 85%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 18px rgba(187,87,255,.3));
-}
-
-.hero-description {
-  max-width:460px;
-  font-size:14px;
-  line-height:1.95;
-  color:var(--muted);
-  margin-bottom:29px;
-}
-
-.hero-description strong {
-  color:var(--gold);
-  font-weight:600;
-}
-
-.hero-actions {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:14px;
-}
-
-.primary-btn {
-  border:0;
-  padding:17px 27px;
-  border-radius:50px;
-  background:linear-gradient(100deg,#33dfff,#a34dff 55%,#f04acb);
-  color:white;
-  font-family:'Outfit',sans-serif;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1.2px;
-  cursor:pointer;
-  box-shadow:0 0 28px rgba(153,75,255,.4);
-  transition:.3s;
-}
-
-.primary-btn:hover {
-  transform:translateY(-4px) scale(1.02);
-  box-shadow:0 0 40px rgba(66,234,255,.4);
-}
-
-.secondary-btn {
-  padding:16px 24px;
-  border:1px solid rgba(190,150,255,.4);
-  border-radius:50px;
-  background:rgba(255,255,255,.04);
-  color:white;
-  font-family:'Outfit',sans-serif;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.secondary-btn:hover {
-  border-color:var(--cyan);
-  background:rgba(66,234,255,.09);
-}
-
-/* COSMIC HAND HERO */
-
-.hero-art {
-  min-height:460px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
-}
-
-.cosmic-aura {
-  position:absolute;
-  width:340px;
-  height:340px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(147,66,255,.38),rgba(255,55,202,.13) 48%,transparent 72%);
-  filter:blur(12px);
-  animation:aura 4s ease-in-out infinite alternate;
-}
-
-@keyframes aura {
-  from {transform:scale(.9);opacity:.7}
-  to {transform:scale(1.16);opacity:1}
-}
-
-.energy-ring {
-  position:absolute;
-  width:350px;
-  height:350px;
-  border:1px solid rgba(66,234,255,.4);
-  border-radius:50%;
-  box-shadow:0 0 22px rgba(66,234,255,.12),inset 0 0 22px rgba(66,234,255,.08);
-  animation:ringRotate 15s linear infinite;
-}
-
-.energy-ring::before,
-.energy-ring::after {
-  content:"";
-  position:absolute;
-  inset:17px;
-  border:1px dashed rgba(255,69,200,.45);
-  border-radius:50%;
+h1 span{
+color:var(--gold);
+font-style:italic;
 }
 
-.energy-ring::after {
-  inset:40px;
-  border-style:solid;
-  border-color:rgba(188,105,255,.3);
-}
-
-.ring-two {
-  width:410px;
-  height:250px;
-  transform:rotate(-32deg);
-  border-color:rgba(255,69,200,.42);
-  animation:ringReverse 13s linear infinite;
-}
-
-.ring-three {
-  width:285px;
-  height:410px;
-  transform:rotate(38deg);
-  border-color:rgba(255,217,138,.25);
-  animation:ringRotate 22s linear infinite;
-}
-
-@keyframes ringRotate {
-  from {transform:rotate(0deg)}
-  to {transform:rotate(360deg)}
-}
+.intro{
+max-width:490px;
+margin:22px auto 38px;
+color:var(--muted);
+font-size:13px;
+line-height:2;
+}
 
-@keyframes ringReverse {
-  from {transform:rotate(360deg)}
-  to {transform:rotate(0deg)}
-}
-
-.hand-art {
-  width:min(78%,300px);
-  height:auto;
-  position:relative;
-  z-index:2;
-  overflow:visible;
-  animation:handFloat 4s ease-in-out infinite;
-  filter:drop-shadow(0 0 15px rgba(66,234,255,.45))
-         drop-shadow(0 0 38px rgba(186,73,255,.45));
+.panel{
+max-width:570px;
+margin:auto;
+padding:32px 24px;
+border:1px solid rgba(213,179,107,.35);
+background:linear-gradient(145deg,#11100d,#090908);
 }
 
-@keyframes handFloat {
-  0%,100% {transform:translateY(0) rotate(-3deg)}
-  50% {transform:translateY(-15px) rotate(3deg)}
-}
-
-.hand-outline {
-  fill:rgba(132,72,255,.10);
-  stroke:url(#handGradient);
-  stroke-width:2.2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+.panel-title{
+font:30px 'Cormorant Garamond';
+color:var(--gold2);
 }
 
-.hand-line {
-  fill:none;
-  stroke:#6ff4ff;
-  stroke-width:1.5;
-  stroke-linecap:round;
-  filter:url(#glow);
-  opacity:.9;
+.panel-sub{
+font-size:11px;
+color:var(--muted);
+margin:9px 0 24px;
+line-height:1.8;
 }
 
-.hand-dot {
-  fill:#ff62d9;
-  filter:url(#glow);
-}
-
-.orbit-star {
-  position:absolute;
-  color:var(--gold);
-  font-size:23px;
-  animation:starGlow 2s ease-in-out infinite alternate;
+.upload-area{
+border:1px dashed #75603b;
+padding:30px 15px;
+min-height:180px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:12px;
 }
-
-.star-one {top:16%;left:13%}
-.star-two {top:23%;right:12%;animation-delay:-1s}
-.star-three {bottom:17%;left:15%;animation-delay:-.5s}
-.star-four {bottom:20%;right:15%;animation-delay:-1.5s}
-
-@keyframes starGlow {
-  from {opacity:.35;transform:scale(.7) rotate(0deg)}
-  to {opacity:1;transform:scale(1.2) rotate(30deg)}
-}
-
-.art-caption {
-  position:absolute;
-  bottom:0;
-  color:#c5a7fa;
-  font-size:9px;
-  letter-spacing:3px;
-  text-align:center;
-}
 
-/* TRUST STRIP */
+.hand-icon{
+font-size:43px;
+color:var(--gold);
+}
 
-.trust-strip {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:35px;
-  padding:20px 15px;
-  margin:15px auto 65px;
-  border-top:1px solid rgba(181,125,255,.18);
-  border-bottom:1px solid rgba(181,125,255,.18);
-  color:#d1bde8;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-.trust-strip span {
-  display:flex;
-  gap:8px;
-  align-items:center;
-}
-
-.trust-strip b {
-  color:var(--cyan);
-  font-size:14px;
-}
-
-/* UPLOAD SECTION */
-
-.upload-section {
-  scroll-margin-top:35px;
-  max-width:750px;
-  margin:0 auto;
-  text-align:center;
+.upload-area p{
+font-size:11px;
+color:var(--muted);
+line-height:1.8;
 }
-
-.section-eyebrow {
-  color:var(--pink);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:3px;
-  margin-bottom:12px;
+
+.actions{
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:24px;
 }
-
-.upload-section h2 {
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(32px,5vw,46px);
-  font-weight:700;
-  line-height:1.15;
-  margin-bottom:12px;
+
+.btn{
+padding:16px 23px;
+border:1px solid var(--gold);
+background:var(--gold);
+color:#100e09;
+font:600 10px 'DM Sans';
+letter-spacing:2px;
+cursor:pointer;
+transition:.3s;
 }
-
-.upload-section h2 span {
-  color:var(--cyan);
-}
-
-.section-description {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-  max-width:480px;
-  margin:0 auto 30px;
-}
-
-.upload-card {
-  position:relative;
-  padding:35px 25px;
-  border:1px solid rgba(164,103,255,.55);
-  border-radius:27px;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(139,69,255,.20),transparent 65%),
-    linear-gradient(145deg,rgba(46,22,83,.83),rgba(20,9,46,.9));
-  box-shadow:0 0 40px rgba(139,69,255,.12),inset 0 0 30px rgba(170,98,255,.06);
-  overflow:hidden;
+
+.btn.secondary{
+background:transparent;
+color:var(--gold);
 }
-
-.upload-card::before {
-  content:"";
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:60%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-  animation:scanLine 5s linear infinite;
-}
-
-@keyframes scanLine {
-  to {left:150%}
-}
-
-.upload-title {
-  font-family:'Outfit',sans-serif;
-  font-size:25px;
-  font-weight:600;
-  color:var(--gold);
-  margin-bottom:8px;
+
+.btn:hover{
+box-shadow:0 0 25px #d5b36b33;
+transform:translateY(-2px);
 }
 
-.upload-sub {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  margin-bottom:24px;
-}
-
-.upload-area {
-  position:relative;
-  border:1px dashed rgba(83,225,255,.55);
-  border-radius:20px;
-  padding:32px 15px;
-  min-height:190px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  background:rgba(66,234,255,.035);
-  transition:.3s;
-}
-
-.upload-area.dragover {
-  background:rgba(66,234,255,.14);
-  border-color:var(--cyan);
-  box-shadow:0 0 25px rgba(66,234,255,.2);
-}
-
-.upload-icon {
-  font-size:43px;
-  color:var(--cyan);
-  filter:drop-shadow(0 0 15px rgba(66,234,255,.7));
-  animation:iconFloat 3s ease-in-out infinite;
-}
-
-@keyframes iconFloat {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-7px)}
-}
-
-.upload-area p {
-  color:#d8c8ee;
-  font-size:10px;
-  letter-spacing:2px;
-  line-height:1.9;
-}
-
-.file-label {
-  padding:13px 22px;
-  border:1px solid var(--cyan);
-  border-radius:30px;
-  color:var(--cyan);
-  background:rgba(66,234,255,.07);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.file-label:hover {
-  background:var(--cyan);
-  color:#160b32;
-  box-shadow:0 0 20px rgba(66,234,255,.4);
-}
-
-input[type=file] {
-  display:none;
-}
-
-.actions {
-  display:flex;
-  gap:12px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:23px;
-}
-
-.action-btn {
-  padding:15px 22px;
-  border:1px solid rgba(255,69,200,.55);
-  border-radius:30px;
-  background:rgba(255,69,200,.08);
-  color:#ff83df;
-  font-family:'Outfit',sans-serif;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.action-btn:hover {
-  background:rgba(255,69,200,.2);
-  box-shadow:0 0 20px rgba(255,69,200,.2);
-  transform:translateY(-2px);
-}
-
-.preview {
-  display:none;
-  margin-top:25px;
-  padding:20px;
-  border:1px solid rgba(66,234,255,.3);
-  border-radius:18px;
-  background:rgba(12,6,32,.6);
-}
-
-.preview img {
-  max-width:100%;
-  max-height:320px;
-  object-fit:contain;
-  border-radius:12px;
-  border:1px solid rgba(66,234,255,.4);
-}
-
-.preview p {
-  font-size:11px;
-  color:var(--cyan);
-  letter-spacing:2px;
-  margin:15px;
-}
-
-.preview-actions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-
-.preview-btn {
-  padding:13px 20px;
-  border:1px solid var(--cyan);
-  border-radius:30px;
-  background:linear-gradient(100deg,#28ccef,#9850ff);
-  color:white;
-  font-family:'Outfit',sans-serif;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1px;
-  cursor:pointer;
-}
-
-.preview-btn.secondary {
-  background:transparent;
-  border-color:rgba(255,69,200,.6);
-  color:#ff91df;
-}
-
-.preview-btn:disabled {
-  opacity:.5;
-  cursor:wait;
-}
-
-#scanStatus {
-  display:none;
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:25px;
-  line-height:2;
-}
-
-.loader {
-  width:38px;
-  height:38px;
-  border:3px solid rgba(66,234,255,.15);
-  border-top-color:var(--cyan);
-  border-right-color:var(--pink);
-  border-radius:50%;
-  animation:spin 1s linear infinite;
-  margin:0 auto 14px;
-  box-shadow:0 0 15px rgba(66,234,255,.2);
-}
-
-@keyframes spin {
-  to {transform:rotate(360deg)}
-}
-
-/* RESULT */
-
-#readingResult {
-  display:none;
-  max-width:780px;
-  margin:45px auto 0;
-  padding:32px 28px;
-  text-align:left;
-  border:1px solid rgba(178,107,255,.5);
-  border-radius:24px;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(131,62,255,.17),transparent 65%),
-    linear-gradient(145deg,rgba(38,17,72,.95),rgba(17,8,42,.97));
-  box-shadow:0 0 35px rgba(151,72,255,.12);
-  scroll-margin-top:25px;
+.btn:disabled{
+opacity:.5;
+cursor:wait;
+transform:none;
 }
 
-#readingResult h2 {
-  font-family:'Outfit',sans-serif;
-  font-size:30px;
-  color:var(--gold);
-  margin-bottom:25px;
-  text-align:center;
+input[type=file]{
+display:none;
 }
 
-#readingText {
-  color:#fff3ff;
-  font-family:'Baloo 2',cursive;
-  font-size:20px;
-  font-weight:500;
-  line-height:1.9;
-  letter-spacing:.25px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  text-shadow:0 1px 3px rgba(184,107,255,.12);
-  animation:softReveal 1s ease both;
+.preview{
+display:none;
+margin-top:25px;
 }
 
-@keyframes softReveal {
-  from {opacity:0;transform:translateY(10px)}
-  to {opacity:1;transform:translateY(0)}
+.preview img{
+max-width:100%;
+max-height:340px;
+object-fit:contain;
+border:1px solid #75603b;
 }
 
-.disclaimer {
-  color:#baa9d0;
-  font-size:10px;
-  line-height:1.9;
-  margin-top:25px;
-  padding-top:18px;
-  border-top:1px solid rgba(181,125,255,.2);
+.preview p{
+font-size:11px;
+color:var(--gold);
+margin:12px;
 }
 
-/* TIPS */
+#scanStatus{
+display:none;
+color:var(--gold);
+font-size:11px;
+letter-spacing:2px;
+margin-top:24px;
+}
 
-.tips {
-  max-width:750px;
-  margin:65px auto 0;
-  padding:30px;
-  border:1px solid rgba(181,125,255,.18);
-  border-radius:20px;
-  background:rgba(255,255,255,.025);
+.loader{
+width:28px;
+height:28px;
+border:2px solid #4e4028;
+border-top-color:var(--gold);
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin:15px auto;
 }
 
-.tips h3 {
-  font-family:'Outfit',sans-serif;
-  font-size:23px;
-  color:var(--gold);
-  margin-bottom:17px;
+#readingResult{
+display:none;
+max-width:700px;
+margin:35px auto 0;
+padding:30px 25px;
+text-align:left;
+border:1px solid rgba(213,179,107,.4);
+background:linear-gradient(145deg,#11100d,#090908);
 }
 
-.tips-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+#readingResult h2{
+font:32px 'Cormorant Garamond';
+color:var(--gold2);
+margin-bottom:20px;
+text-align:center;
 }
+
+/* ===== PREMIUM FLOWING PALM READING TEXT ===== */
 
-.tip {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-}
+#readingText{
+color:#fff4df;
+font-family:'Cormorant Garamond',serif;
+font-size:21px;
+font-weight:500;
+line-height:1.9;
+letter-spacing:.35px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+text-shadow:0 0 12px rgba(213,179,107,.08);
+animation:softReveal 1.2s ease both;
+}
 
-.tip span {
-  color:var(--cyan);
-  font-size:15px;
-}
+@keyframes softReveal{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
 
-/* FOOTER */
-
-footer {
-  margin-top:65px;
-  border-top:1px solid rgba(181,125,255,.18);
-  padding:28px 15px;
-  text-align:center;
-  color:#b2a0cb;
-  font-size:9px;
-  letter-spacing:3px;
-}
-
-footer span {
-  color:var(--cyan);
-}
-
-/* ACCESSIBILITY */
-
-button:focus-visible,
-label:focus-visible {
-  outline:2px solid var(--cyan);
-  outline-offset:4px;
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    scroll-behavior:auto !important;
-  }
-}
-
-/* MOBILE */
-
-@media(max-width:750px) {
-
-  nav {
-    height:70px;
-    padding:0 6%;
-  }
-
-  .logo {
-    font-size:13px;
-    letter-spacing:3px;
-  }
-
-  .navtag {
-    font-size:8px;
-    letter-spacing:1.5px;
-  }
-
-  main {
-    padding:35px 17px 65px;
-  }
-
-  .hero {
-    grid-template-columns:1fr;
-    gap:0;
-    padding-top:25px;
-  }
-
-  .hero-content {
-    text-align:center;
-  }
-
-  .eyebrow {
-    font-size:9px;
-    letter-spacing:1.5px;
-  }
-
-  h1 {
-    font-size:clamp(53px,12vw,75px);
-    letter-spacing:-2px;
-  }
-
-  .hero-description {
-    margin:0 auto 25px;
-    font-size:13px;
-  }
-
-  .hero-actions {
-    justify-content:center;
-  }
-
-  .hero-art {
-    min-height:380px;
-    margin-top:5px;
-  }
-
-  .energy-ring {
-    width:280px;
-    height:280px;
-  }
-
-  .ring-two {
-    width:320px;
-    height:205px;
-  }
-
-  .ring-three {
-    width:230px;
-    height:340px;
-  }
-
-  .cosmic-aura {
-    width:290px;
-    height:290px;
-  }
-
-  .hand-art {
-    width:235px;
-  }
-
-  .art-caption {
-    bottom:2px;
-    font-size:8px;
-  }
-
-  .trust-strip {
-    gap:17px;
-    margin:15px auto 50px;
-    font-size:9px;
-  }
+.disclaimer{
+color:var(--muted);
+font-size:10px;
+line-height:1.8;
+margin-top:22px;
+padding-top:15px;
+border-top:1px solid #302718;
+}
 
-  .upload-card {
-    padding:25px 15px;
-    border-radius:21px;
-  }
-
-  .upload-section h2 {
-    font-size:34px;
-  }
-
-  .section-description {
-    font-size:12px;
-  }
-
-  .actions {
-    flex-direction:column;
-  }
-
-  .action-btn {
-    width:100%;
-  }
-
-  .preview-actions {
-    flex-direction:column;
-  }
-
-  .preview-btn {
-    width:100%;
-  }
+.tips{
+max-width:570px;
+margin:35px auto 0;
+text-align:left;
+}
 
-  #readingResult {
-    padding:25px 18px;
-  }
+.tips h3{
+font:23px 'Cormorant Garamond';
+color:var(--gold);
+margin-bottom:15px;
+}
 
-  #readingText {
-    font-size:19px;
-    line-height:1.85;
-  }
+.tips p{
+font-size:11px;
+line-height:2;
+color:var(--muted);
+margin:6px 0;
+}
 
-  .tips {
-    padding:23px 17px;
-  }
+footer{
+border-top:1px solid #302718;
+text-align:center;
+padding:22px;
+color:#746b5b;
+font-size:9px;
+letter-spacing:3px;
+}
 
-  .tips-grid {
-    grid-template-columns:1fr;
-  }
+@keyframes spin{
+to{transform:rotate(360deg)}
 }
 
-@media(max-width:380px) {
-  .navtag {
-    font-size:7px;
-  }
+@media(max-width:600px){
+
+nav{
+padding:0 6%;
+height:70px;
+}
 
-  .logo {
-    letter-spacing:2px;
-  }
+.navtag{
+font-size:8px;
+}
 
-  h1 {
-    font-size:49px;
-  }
+main{
+padding:55px 17px;
 }
-</style>
-</head>
 
-<body>
+.panel{
+padding:26px 15px;
+}
 
-<!-- COSMIC PARTICLES -->
+.btn{
+width:100%;
+}
 
-<div class="particles" aria-hidden="true">
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-  <i class="particle"></i>
-</div>
+#readingResult{
+padding:24px 17px;
+}
 
-<!-- NAVIGATION -->
+#readingText{
+font-size:19px;
+line-height:1.85;
+letter-spacing:.25px;
+}
+}
+</style>  </head>  <body>  <nav>
 
-<nav>
-  <div class="logo">
-    <div class="logo-mark">✧</div>
-    PALM <span>LAB</span>
-  </div>
+  <div class="logo">    
+    <div class="mark">P</div>    
+    PALM LAB    
+  </div>    
+  <div class="navtag">THE ART OF DISCOVERY</div>    
+</nav>  <main>    <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>    <h1>Let's read<br><span>your palm.</span></h1>    <p class="intro">    
+    Place your palm in the spotlight. Upload a photograph or capture one directly with your camera to begin your personal palmistry experience.    
+  </p>    <section class="panel">  <div class="panel-title">Your palm, please.</div>    <p class="panel-sub">    
+  Choose a clear photograph of your open palm.<br>    
+  Keep your fingers naturally separated.    
+</p>    <div class="upload-area" id="dropArea">    
+  <div class="hand-icon">✧</div>    
+  <p>YOUR PALM PHOTO<br>JPG, PNG OR WEBP</p>      <label for="fileInput" class="btn secondary">    
+    CHOOSE PHOTO    
+  </label>      <input type="file" id="fileInput" accept="image/*">    
+</div>    <div class="actions">    
+  <button class="btn" id="cameraButton">OPEN CAMERA ↗</button>    
+</div>    <div class="preview" id="preview">      <img id="previewImage" alt="Your uploaded palm">      <p>PHOTO READY</p>      <button class="btn" id="analyzeButton">    
+    BEGIN PALM ANALYSIS ↗    
+  </button>      <button class="btn secondary" id="changeButton">    
+    CHANGE PHOTO    
+  </button>    </div>    <div id="scanStatus" role="status" aria-live="polite">    
+  <div class="loader"></div>    
+  ANALYSING YOUR PALM. PLEASE WAIT...    
+</div>    </section>    <section id="readingResult" aria-live="polite">  <h2>Your Palm Reading</h2>    <div id="readingText"></div>    <p class="disclaimer">    
+  Palmistry is a cultural and entertainment tradition, not a scientifically proven method of understanding personality or predicting the future. This reading is for entertainment only.    
+</p>    </section>    <section class="tips">  <h3>For the best reading</h3>    <p>✦ &nbsp; Use bright, even lighting.</p>    
+<p>✦ &nbsp; Show your complete palm and wrist.</p>    
+<p>✦ &nbsp; Keep fingers slightly separated.</p>    
+<p>✦ &nbsp; Keep the camera focused and avoid blurry images.</p>    </section>  </main>  <footer>    
+  PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS    
+</footer>  <script>    
+const fileInput = document.getElementById('fileInput');    
+const preview = document.getElementById('preview');    
+const previewImage = document.getElementById('previewImage');    
+const scanStatus = document.getElementById('scanStatus');    
+const analyzeButton = document.getElementById('analyzeButton');    
+const readingResult = document.getElementById('readingResult');    
+const readingText = document.getElementById('readingText');    let selectedFile = null;
 
-  <div class="navtag">EXPLORE YOUR INNER UNIVERSE ✦</div>
-</nav>
+function showImage(file) {
+if (!file || !file.type.startsWith('image/')) {
+alert('Please choose a valid image.');
+return;
+}
 
-<main>
+if (file.size > 5 * 1024 * 1024) {
+alert('Please choose an image smaller than 5 MB.');
+return;
+}
 
-  <!-- HERO SECTION -->
+selectedFile = file;
+previewImage.src = URL.createObjectURL(file);
+preview.style.display = 'block';
+scanStatus.style.display = 'none';
+readingResult.style.display = 'none';
+}
 
-  <section class="hero">
+fileInput.addEventListener('change', e => {
+if (e.target.files[0]) showImage(e.target.files[0]);
+});
 
-    <div class="hero-content">
+document.getElementById('cameraButton').addEventListener('click', () => {
+const cameraInput = document.createElement('input');
+cameraInput.type = 'file';
+cameraInput.accept = 'image/*';
+cameraInput.setAttribute('capture', 'environment');
 
-      <div class="eyebrow">
-        <span class="live-dot"></span>
-        YOUR COSMIC JOURNEY BEGINS
-      </div>
+cameraInput.addEventListener('change', e => {
+if (e.target.files[0]) showImage(e.target.files[0]);
+});
 
-      <h1>
-        <span class="line1">Your hand.</span>
-        <span class="line2">Your universe.</span>
-      </h1>
+cameraInput.click();
+});
 
-      <p class="hero-description">
-        Every palm tells a story. Explore the ancient art of palmistry through a fresh, magical experience.
+document.getElementById('changeButton').addEventListener('click', () => {
+fileInput.click();
+});
 
-        <strong>Your journey of discovery starts in the palm of your hand.</strong>
-      </p>
+analyzeButton.addEventListener('click', async () => {
+if (!selectedFile) {
+alert('Please choose a palm photo first.');
+return;
+}
 
-      <div class="hero-actions">
+analyzeButton.disabled = true;
+analyzeButton.textContent = 'ANALYSING...';
+scanStatus.style.display = 'block';
+readingResult.style.display = 'none';
+scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
 
-        <button class="primary-btn" id="exploreButton">
-          DISCOVER YOUR PALM ✦
-        </button>
+try {
+const formData = new FormData();
+formData.append('image', selectedFile);
 
-        <button class="secondary-btn" id="learnButton">
-          HOW IT WORKS ↓
-        </button>
+const response = await fetch('/api/analyze', {    
+  method: 'POST',    
+  body: formData    
+});    
 
-      </div>
+const data = await response.json();    
 
-    </div>
+if (!response.ok || !data.success) {    
+  throw new Error(data.error || 'Analysis failed. Please try again.');    
+}    
 
-    <!-- COSMIC HAND ART -->
+readingText.textContent =    
+  typeof data.reading === 'string'    
+    ? data.reading    
+    : JSON.stringify(data.reading, null, 2);    
 
-    <div class="hero-art" aria-label="Cosmic glowing palm illustration">
+readingResult.style.display = 'block';    
+readingResult.scrollIntoView({behavior:'smooth',block:'start'});
 
-      <div class="cosmic-aura"></div>
+} catch (error) {
+alert(error.message || 'Something went wrong. Please try again.');
+} finally {
+scanStatus.style.display = 'none';
+analyzeButton.disabled = false;
+analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
+}
+});
+</script>  </body>
 
-      <div class="energy-ring"></div>
-      <div class="energy-ring ring-two"></div>
-      <div class="energy-ring ring-three"></di
+</html> 
