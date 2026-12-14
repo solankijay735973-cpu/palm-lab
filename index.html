@@ -2,249 +2,810 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PALM LAB — Discover Your Palm</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:#080807;
-  --gold:#d5b36b;
-  --gold2:#f2d99b;
-  --white:#f5f0e7;
-  --muted:#a49a85;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--white);
-  font-family:'DM Sans',sans-serif;min-height:100vh;
-}
-nav{
-  height:78px;padding:0 8%;display:flex;
-  align-items:center;justify-content:space-between;
-  border-bottom:1px solid #302718;
-}
-.logo{display:flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:5px;font-size:14px;font-weight:600}
-.mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:24px 'Cormorant Garamond'}
-.navtag{font-size:9px;letter-spacing:3px;color:var(--muted)}
-main{max-width:1000px;margin:auto;padding:65px 24px 80px;text-align:center}
-.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:20px}
-h1{font:400 clamp(48px,8vw,76px)/.98 'Cormorant Garamond';}
-h1 span{color:var(--gold);font-style:italic}
-.intro{max-width:490px;margin:22px auto 38px;color:var(--muted);font-size:13px;line-height:2}
-.panel{
-  max-width:570px;margin:auto;padding:32px 24px;
-  border:1px solid rgba(213,179,107,.35);
-  background:linear-gradient(145deg,#11100d,#090908);
-}
-.panel-title{font:30px 'Cormorant Garamond';color:var(--gold2)}
-.panel-sub{font-size:11px;color:var(--muted);margin:9px 0 24px;line-height:1.8}
-.upload-area{
-  border:1px dashed #75603b;padding:30px 15px;
-  min-height:180px;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;gap:12px;
-}
-.hand-icon{font-size:43px;color:var(--gold)}
-.upload-area p{font-size:11px;color:var(--muted);line-height:1.8}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.btn{
-  padding:16px 23px;border:1px solid var(--gold);
-  background:var(--gold);color:#100e09;
-  font:600 10px 'DM Sans';letter-spacing:2px;
-  cursor:pointer;transition:.3s;
-}
-.btn.secondary{background:transparent;color:var(--gold)}
-.btn:hover{box-shadow:0 0 25px #d5b36b33;transform:translateY(-2px)}
-.btn:disabled{opacity:.5;cursor:wait;transform:none}
-input[type=file]{display:none}
-.preview{display:none;margin-top:25px}
-.preview img{max-width:100%;max-height:340px;object-fit:contain;border:1px solid #75603b}
-.preview p{font-size:11px;color:var(--gold);margin:12px}
-#scanStatus{display:none;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:24px}
-.loader{width:28px;height:28px;border:2px solid #4e4028;border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:15px auto}
-#readingResult{
-  display:none;max-width:700px;margin:35px auto 0;
-  padding:30px 25px;text-align:left;
-  border:1px solid rgba(213,179,107,.4);
-  background:linear-gradient(145deg,#11100d,#090908);
-}
-#readingResult h2{
-  font:32px 'Cormorant Garamond';color:var(--gold2);
-  margin-bottom:20px;text-align:center;
-}
-#readingText{
-  color:var(--white);font-size:13px;line-height:2;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.disclaimer{
-  color:var(--muted);font-size:10px;line-height:1.8;
-  margin-top:22px;padding-top:15px;
-  border-top:1px solid #302718;
-}
-.tips{max-width:570px;margin:35px auto 0;text-align:left}
-.tips h3{font:23px 'Cormorant Garamond';color:var(--gold);margin-bottom:15px}
-.tips p{font-size:11px;line-height:2;color:var(--muted);margin:6px 0}
-footer{border-top:1px solid #302718;text-align:center;padding:22px;color:#746b5b;font-size:9px;letter-spacing:3px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:600px){
- nav{padding:0 6%;height:70px}
- .navtag{font-size:8px}
- main{padding:55px 17px}
- .panel{padding:26px 15px}
- .btn{width:100%}
- #readingResult{padding:24px 17px}
-}
-</style>
-</head>
-<body>
-<nav>
-  <div class="logo"><div class="mark">P</div> PALM LAB</div>
-  <div class="navtag">THE ART OF DISCOVERY</div>
-</nav>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f4eb">
+  <title>PALM LAB — The Art of Discovery</title>
+  <meta name="description" content="Discover the art of palmistry with PALM LAB. An elegant, AI-powered palm reading experience.">
 
-<main>
-  <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>
-  <h1>Let's read<br><span>your palm.</span></h1>
-  <p class="intro">Place your palm in the spotlight. Upload a photograph or capture one directly with your camera to begin your personal palmistry experience.</p>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <section class="panel">
-    <div class="panel-title">Your palm, please.</div>
-    <p class="panel-sub">Choose a clear photograph of your open palm.<br>Keep your fingers naturally separated.</p>
-
-    <div class="upload-area" id="dropArea">
-      <div class="hand-icon">✧</div>
-      <p>YOUR PALM PHOTO<br>JPG, PNG OR WEBP</p>
-      <label for="fileInput" class="btn secondary">CHOOSE PHOTO</label>
-      <input type="file" id="fileInput" accept="image/*">
-    </div>
-
-    <div class="actions">
-      <button class="btn" id="cameraButton">OPEN CAMERA ↗</button>
-    </div>
-
-    <div class="preview" id="preview">
-      <img id="previewImage" alt="Your uploaded palm">
-      <p>PHOTO READY</p>
-      <button class="btn" id="analyzeButton">BEGIN PALM ANALYSIS ↗</button>
-      <button class="btn secondary" id="changeButton">CHANGE PHOTO</button>
-    </div>
-
-    <div id="scanStatus" role="status" aria-live="polite">
-      <div class="loader"></div>
-      ANALYSING YOUR PALM. PLEASE WAIT...
-    </div>
-  </section>
-
-  <section id="readingResult" aria-live="polite">
-    <h2>Your Palm Reading</h2>
-    <div id="readingText"></div>
-    <p class="disclaimer">Palmistry is a cultural and entertainment tradition, not a scientifically proven method of understanding personality or predicting the future. This reading is for entertainment only.</p>
-  </section>
-
-  <section class="tips">
-    <h3>For the best reading</h3>
-    <p>✦ &nbsp; Use bright, even lighting.</p>
-    <p>✦ &nbsp; Show your complete palm and wrist.</p>
-    <p>✦ &nbsp; Keep fingers slightly separated.</p>
-    <p>✦ &nbsp; Keep the camera focused and avoid blurry images.</p>
-  </section>
-</main>
-
-<footer>PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS</footer>
-
-<script>
-const fileInput = document.getElementById('fileInput');
-const preview = document.getElementById('preview');
-const previewImage = document.getElementById('previewImage');
-const scanStatus = document.getElementById('scanStatus');
-const analyzeButton = document.getElementById('analyzeButton');
-const readingResult = document.getElementById('readingResult');
-const readingText = document.getElementById('readingText');
-
-let selectedFile = null;
-
-function showImage(file) {
-  if (!file || !file.type.startsWith('image/')) {
-    alert('Please choose a valid image.');
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    alert('Please choose an image smaller than 5 MB.');
-    return;
-  }
-
-  selectedFile = file;
-  previewImage.src = URL.createObjectURL(file);
-  preview.style.display = 'block';
-  scanStatus.style.display = 'none';
-  readingResult.style.display = 'none';
-}
-
-fileInput.addEventListener('change', e => {
-  if (e.target.files[0]) showImage(e.target.files[0]);
-});
-
-document.getElementById('cameraButton').addEventListener('click', () => {
-  const cameraInput = document.createElement('input');
-  cameraInput.type = 'file';
-  cameraInput.accept = 'image/*';
-  cameraInput.setAttribute('capture', 'environment');
-
-  cameraInput.addEventListener('change', e => {
-    if (e.target.files[0]) showImage(e.target.files[0]);
-  });
-
-  cameraInput.click();
-});
-
-document.getElementById('changeButton').addEventListener('click', () => {
-  fileInput.click();
-});
-
-analyzeButton.addEventListener('click', async () => {
-  if (!selectedFile) {
-    alert('Please choose a palm photo first.');
-    return;
-  }
-
-  analyzeButton.disabled = true;
-  analyzeButton.textContent = 'ANALYSING...';
-  scanStatus.style.display = 'block';
-  readingResult.style.display = 'none';
-  scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
-
-  try {
-    const formData = new FormData();
-    formData.append('image', selectedFile);
-
-    const response = await fetch('/api/analyze', {
-      method: 'POST',
-      body: formData
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || 'Analysis failed. Please try again.');
+  <style>
+    :root {
+      --ivory: #f8f5ed;
+      --cream: #eee6d6;
+      --paper: #fffdf8;
+      --gold: #b58a3c;
+      --gold-light: #e8c77e;
+      --gold-dark: #806027;
+      --ink: #28251f;
+      --muted: #81796c;
+      --line: rgba(154, 119, 57, .20);
+      --serif: "Italiana", Georgia, serif;
+      --sans: "Manrope", sans-serif;
     }
 
-    readingText.textContent =
-      typeof data.reading === 'string'
-        ? data.reading
-        : JSON.stringify(data.reading, null, 2);
+    * { box-sizing: border-box; }
 
-    readingResult.style.display = 'block';
-    readingResult.scrollIntoView({behavior:'smooth',block:'start'});
+    html { scroll-behavior: smooth; }
 
-  } catch (error) {
-    alert(error.message || 'Something went wrong. Please try again.');
-  } finally {
-    scanStatus.style.display = 'none';
-    analyzeButton.disabled = false;
-    analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
-  }
-});
-</script>
-</body>
-</html>
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 80% 5%, rgba(235, 205, 139, .25), transparent 32%),
+        radial-gradient(ellipse at 5% 45%, rgba(255, 255, 255, .9), transparent 35%),
+        var(--ivory);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    nav {
+      width: min(1200px, calc(100% - 64px));
+      margin: auto;
+      height: 94px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .24em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold-dark);
+      font-family: var(--serif);
+      font-size: 23px;
+      letter-spacing: 0;
+    }
+
+    .navtag {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 550px;
+      padding: 92px 0 70px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--gold-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(65px, 8.5vw, 112px);
+      line-height: .91;
+      letter-spacing: -.045em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .intro {
+      max-width: 440px;
+      margin: 30px 0 0;
+      color: #777064;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .hero-art {
+      height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .gold-orb {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #fff9dc 0%, #f1d99f 12%, #c79a47 32%, #f9e8b6 48%, #b17c2e 67%, #f4d78e 82%, #a97831 100%);
+      box-shadow:
+        inset -18px -20px 45px rgba(103, 69, 20, .24),
+        inset 15px 15px 30px rgba(255, 255, 255, .8),
+        0 30px 80px rgba(151, 112, 42, .22);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .gold-orb::before,
+    .gold-orb::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 50%;
+      inset: 17px;
+      transform: rotate(-28deg) scaleX(.65);
+    }
+
+    .gold-orb::after {
+      inset: 35px;
+      transform: rotate(30deg) scaleX(.82);
+      border-color: rgba(128, 96, 39, .35);
+    }
+
+    .orb-shine {
+      position: absolute;
+      width: 120px;
+      height: 45px;
+      top: 57px;
+      left: 75px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      filter: blur(22px);
+      transform: rotate(-35deg);
+    }
+
+    .orb-ring {
+      position: absolute;
+      width: 390px;
+      height: 155px;
+      border: 1px solid rgba(181, 138, 60, .55);
+      border-radius: 50%;
+      transform: rotate(-24deg);
+    }
+
+    .orb-ring.two {
+      width: 420px;
+      height: 185px;
+      transform: rotate(36deg);
+      border-color: rgba(181, 138, 60, .27);
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+      color: var(--gold-dark);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+
+    .section-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .upload-section {
+      padding: 75px 0 90px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--gold-dark);
+      font-size: 9px;
+      letter-spacing: .28em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(42px, 5vw, 60px);
+      margin: 15px 0 12px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 0 auto 34px;
+    }
+
+    .upload-card {
+      max-width: 650px;
+      margin: auto;
+      padding: 38px;
+      border: 1px solid rgba(181, 138, 60, .28);
+      border-radius: 5px;
+      background: rgba(255, 253, 248, .82);
+      box-shadow: 0 22px 65px rgba(93, 72, 35, .07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: -180px;
+      left: calc(50% - 120px);
+      border-radius: 50%;
+      background: rgba(232, 199, 126, .22);
+      filter: blur(35px);
+    }
+
+    .upload-symbol {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border: 1px solid rgba(181, 138, 60, .5);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold-dark);
+      font-family: var(--serif);
+      font-size: 30px;
+    }
+
+    .upload-heading {
+      font-family: var(--serif);
+      font-size: 29px;
+      margin: 0 0 9px;
+      font-weight: 400;
+    }
+
+    .upload-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      margin: 0 0 25px;
+    }
+
+    .drop-area {
+      border: 1px dashed rgba(181, 138, 60, .55);
+      background: rgba(248, 245, 237, .7);
+      padding: 28px 15px;
+      transition: .3s ease;
+    }
+
+    .drop-area.dragover {
+      background: #f3e8cd;
+      border-color: var(--gold-dark);
+    }
+
+    .drop-label {
+      display: block;
+      color: var(--gold-dark);
+      font-size: 9px;
+      letter-spacing: .2em;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 25px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(115deg, #a8782d, #e8c77e 48%, #b4863d);
+      color: #fffdf6;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 7px 20px rgba(155, 112, 42, .16);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 25px rgba(155, 112, 42, .24);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-dark);
+      box-shadow: none;
+    }
+
+    .btn.secondary:hover {
+      background: rgba(232, 199, 126, .13);
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    #fileInput { display: none; }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .preview {
+      display: none;
+      margin-top: 25px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .preview img {
+      display: block;
+      max-width: 100%;
+      max-height: 330px;
+      margin: 0 auto 15px;
+      border: 1px solid var(--line);
+      object-fit: contain;
+      background: #eee8db;
+    }
+
+    .preview-status {
+      color: var(--gold-dark);
+      font-size: 9px;
+      letter-spacing: .2em;
+      margin-bottom: 18px;
+    }
+
+    .preview-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #scanStatus {
+      display: none;
+      margin-top: 25px;
+      color: var(--gold-dark);
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
+
+    .loader {
+      width: 38px;
+      height: 38px;
+      border: 2px solid rgba(181, 138, 60, .2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* READING RESULTS */
+
+    #readingResult {
+      display: none;
+      max-width: 850px;
+      margin: 0 auto 90px;
+      padding: 55px clamp(22px, 7vw, 75px);
+      background: #fffefa;
+      border: 1px solid rgba(181, 138, 60, .35);
+      box-shadow: 0 25px 80px rgba(75, 57, 27, .08);
+      position: relative;
+    }
+
+    #readingResult::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #a8782d, #f1d99f, #b4863d);
+    }
+
+    .result-kicker {
+      color: var(--gold-dark);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    #readingResult h2 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 58px);
+      font-weight: 400;
+      text-align: center;
+      margin: 13px 0 12px;
+      color: #332b1e;
+    }
+
+    .result-intro {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    #readingText {
+      color: #49443b;
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.95;
+      overflow-wrap: anywhere;
+    }
+
+    #readingText h1,
+    #readingText h2,
+    #readingText h3,
+    #readingText h4 {
+      font-family: var(--serif);
+      color: #8b672e;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 30px 0 12px;
+    }
+
+    #readingText h1 { font-size: 34px; }
+    #readingText h2 { font-size: 31px; text-align: left; }
+    #readingText h3 { font-size: 27px; }
+    #readingText h4 { font-size: 23px; }
+
+    #readingText p { margin: 0 0 18px; }
+
+    #readingText strong {
+      color: #6d5128;
+      font-weight: 700;
+    }
+
+    #readingText ul,
+    #readingText ol {
+      padding-left: 25px;
+      margin: 10px 0 22px;
+    }
+
+    #readingText li {
+      padding-left: 5px;
+      margin-bottom: 9px;
+    }
+
+    #readingText li::marker { color: var(--gold); }
+
+    #readingText blockquote {
+      margin: 25px 0;
+      padding: 18px 22px;
+      border-left: 2px solid var(--gold);
+      background: #faf6ed;
+      color: #766447;
+    }
+
+    .result-divider {
+      height: 1px;
+      margin: 30px 0;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .disclaimer {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #948b7c;
+      font-size: 10px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .tips {
+      max-width: 850px;
+      margin: 0 auto 90px;
+      padding: 35px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, .5);
+    }
+
+    .tips h3 {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      margin: 0 0 20px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 25px;
+    }
+
+    .tip {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .tip span {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    footer {
+      padding: 28px 20px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+
+    @media (max-width: 760px) {
+      nav {
+        width: calc(100% - 36px);
+        height: 75px;
+      }
+
+      .navtag { font-size: 8px; }
+
+      main { width: calc(100% - 36px); }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 75px 0 45px;
+        gap: 5px;
+      }
+
+      .intro { margin-left: auto; margin-right: auto; }
+
+      .hero-art { height: 300px; }
+
+      .gold-orb { width: 220px; height: 220px; }
+
+      .orb-ring { width: 290px; height: 115px; }
+      .orb-ring.two { width: 315px; height: 140px; }
+
+      .art-caption {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 0;
+        white-space: nowrap;
+      }
+
+      .upload-card { padding: 28px 18px; }
+
+      .upload-section { padding: 60px 0 70px; }
+
+      #readingResult {
+        padding: 40px 23px;
+        margin-bottom: 65px;
+      }
+
+      #readingText { font-size: 14px; }
+
+      .tips { padding: 25px 20px; }
+
+      .tips-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">P</div>
+      PALM LAB
+    </div>
+    <div class="navtag">THE ART OF DISCOVERY</div>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">✦ &nbsp; YOUR JOURNEY STARTS HERE</div>
+        <h1>Let's read <span>your palm.</span></h1>
+        <p class="intro">
+          Every hand tells a story. Explore the fascinating art of palmistry
+          through a personal reading, thoughtfully brought to life with AI.
+        </p>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract liquid gold artwork">
+        <div class="orb-ring"></div>
+        <div class="orb-ring two"></div>
+        <div class="gold-orb">
+          <div class="orb-shine"></div>
+        </div>
+        <div class="art-caption">A little insight. A little wonder.</div>
+      </div>
+    </section>
+
+    <div class="section-rule"></div>
+
+    <section class="upload-section">
+      <div class="section-kicker">THE EXPERIENCE</div>
+      <h2 class="section-title">Your palm, please.</h2>
+      <p class="section-description">
+        Share a clear photograph of your open palm.<br>
+        Let the discovery begin.
+      </p>
+
+      <div class="upload-card">
+
+        <div class="upload-symbol">✧</div>
+        <h3 class="upload-heading">A moment of discovery.</h3>
+        <p class="upload-note">
+          Choose a photograph or capture one with your camera.<br>
+          Keep your fingers naturally separated and your palm visible.
+        </p>
+
+        <div class="drop-area" id="dropArea">
+          <span class="drop-label">YOUR PALM PHOTOGRAPH · JPG, PNG OR WEBP</span>
+          <label for="fileInput" class="btn secondary">CHOOSE PHOTO</label>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="cameraButton" type="button">OPEN CAMERA ↗</button>
+        </div>
+
+        <div class="preview" id="preview">
+          <img id="previewImage" alt="Preview of your palm photograph">
+          <div class="preview-status">✦ &nbsp; YOUR PHOTO IS READY</div>
+          <div class="preview-actions">
+            <button class="btn" id="analyzeButton" type="button">
+              BEGIN PALM ANALYSIS ↗
+            </button>
+            <button class="btn secondary" id="changeButton" type="button">
+              CHANGE PHOTO
+            </button>
+          </div>
+        </div>
+
+        <div id="scanStatus" role="status" aria-live="polite">
+          <div class="loader"></div>
+          READING THE DETAILS OF YOUR PALM...
+        </div>
+
+      </div>
+    </section>
+
+    <section id="readingResult" aria-live="polite">
+      <div class="result-kicker">✦ &nbsp; YOUR PERSONAL DISCOVERY</div>
+      <h2>Your Palm Reading</h2>
+      <p class="result-intro">
+        A closer look at the lines, patterns and details of your palm.
+      </p>
+      <div class="result-divider"></div>
+
+      <div id="readingText"></div>
+
+      <p class="disclaimer">
+        Palmistry is a cultural and entertainment tradition, not a scientifically
+        proven method of understanding personality or predicting the future.
+        This reading is for entertainment and personal reflection only.
+      </p>
+    </section>
+
+    <section class="tips">
+      <h3>For the best reading.</h3>
+      <div class="tips-grid">
+        <div class="tip"><span>✦</span> Use bright, even lighting.</div>
+        <div class="tip"><span>✦</span> Show your complete palm and wrist.</div>
+        <div class="tip"><span>✦</span> Keep your fingers slightly separated.</div>
+        <div class="tip"><span>✦</span> Keep the camera focused and avoid blur.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    const previewImage = document.getElementById('previewImage');
+    const scanStatus = document.getElementById('scanStatus');
+    const analyzeButton = document.getElementById('analyzeButton');
+    const readingResult = document.getElementById('readingResult');
+    const readingText = document.getElementById('readingText');
+    const dropArea = document.getElementById('dropArea');
+
+    let selectedFile = null;
+    let previewUrl = null;
+
+    function showImage(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        alert('Please choose a valid image.');
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Please choose an image smaller than 5 MB.');
+        return;
+      }
+
+      selectedFile = file;
+
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+
+      previewUrl = URL.createObjectURL(file);
+      previewImage.src = previewUrl;
+
+      preview.style.display = 'block';
+      scanStatus.style.display = 'none';
+      readingResult.style.display = 'none';
+
+      preview.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    }
+
+    fileInput.addEventListener('change', event => {
+      if (event.target.files[0]) {
+        showImage(event.target.files[0]);
+      }
+    });
+
+    document.getElementById('cameraButton').addEventListener('click', () => {
+      const cameraInput = document.createElement('input');
+      cameraInput.type = 'file';
+      cameraInput.accep
