@@ -1,447 +1,885 @@
-<!DOCTYPE html>  <html lang="en">    <head>    
-<meta charset="UTF-8">    
-<meta name="viewport" content="width=device-width, initial-scale=1.0">    
-<title>PALM LAB — Discover Your Palm</title>    
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">  <style>    
-:root {    
-  --bg:#080807;    
-  --gold:#d5b36b;    
-  --gold2:#f2d99b;    
-  --white:#f5f0e7;    
-  --muted:#a49a85;    
-}    *{box-sizing:border-box;margin:0;padding:0}
 
-body{
-background:var(--bg);
-color:var(--white);
-font-family:'DM Sans',sans-serif;
-min-height:100vh;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PALM LAB — Discover Your Palm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --champagne:#f5e4bd;
+  --liquid:#e6c47e;
+  --gold:#bd9145;
+  --rich-gold:#98702f;
+  --pearl:#fffdf7;
+  --bronze:#987b54;
+  --ink:#4c3b27;
+  --muted:#8c795f;
+  --cream:#faf5e9;
 }
 
-nav{
-height:78px;
-padding:0 8%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #302718;
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:12px;
-color:var(--gold);
-letter-spacing:5px;
-font-size:14px;
-font-weight:600;
+body {
+  min-height:100vh;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff9e9 0%,transparent 48%),
+    linear-gradient(145deg,#f9f0dc,#f0dfbd 48%,#f8f0df);
+  overflow-x:hidden;
 }
 
-.mark{
-width:34px;
-height:34px;
-border:1px solid var(--gold);
-border-radius:50%;
-display:grid;
-place-items:center;
-font:24px 'Cormorant Garamond';
+/* SOFT GOLDEN ATMOSPHERE */
+
+body:before,
+body:after {
+  content:"";
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
 }
 
-.navtag{
-font-size:9px;
-letter-spacing:3px;
-color:var(--muted);
+body:before {
+  width:360px;
+  height:360px;
+  top:180px;
+  left:-230px;
+  background:#e7c77d;
+  filter:blur(120px);
+  opacity:.22;
 }
 
-main{
-max-width:1000px;
-margin:auto;
-padding:65px 24px 80px;
-text-align:center;
+body:after {
+  width:380px;
+  height:380px;
+  right:-240px;
+  bottom:40px;
+  background:#c49a50;
+  filter:blur(130px);
+  opacity:.16;
 }
 
-.eyebrow{
-font-size:10px;
-letter-spacing:5px;
-color:var(--gold);
-margin-bottom:20px;
+nav,main,footer {
+  position:relative;
+  z-index:1;
 }
 
-h1{
-font:400 clamp(48px,8vw,76px)/.98 'Cormorant Garamond';
+/* NAVIGATION */
+
+nav {
+  min-height:78px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #c6a66d55;
+  background:#fffaf0b8;
+  backdrop-filter:blur(14px);
 }
 
-h1 span{
-color:var(--gold);
-font-style:italic;
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--rich-gold);
+  letter-spacing:5px;
+  font-size:14px;
+  font-weight:700;
 }
 
-.intro{
-max-width:490px;
-margin:22px auto 38px;
-color:var(--muted);
-font-size:13px;
-line-height:2;
+.mark {
+  width:38px;
+  height:38px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:26px 'Cormorant Garamond';
+  color:var(--rich-gold);
+  background:linear-gradient(145deg,#fffdf5,#ead5a7);
+  box-shadow:0 3px 18px #b68b4533;
 }
 
-.panel{
-max-width:570px;
-margin:auto;
-padding:32px 24px;
-border:1px solid rgba(213,179,107,.35);
-background:linear-gradient(145deg,#11100d,#090908);
+.navtag {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--bronze);
 }
 
-.panel-title{
-font:30px 'Cormorant Garamond';
-color:var(--gold2);
+/* HOMEPAGE */
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:65px 24px 85px;
+  text-align:center;
 }
 
-.panel-sub{
-font-size:11px;
-color:var(--muted);
-margin:9px 0 24px;
-line-height:1.8;
+.eyebrow {
+  font-size:10px;
+  letter-spacing:5px;
+  color:var(--rich-gold);
+  margin-bottom:18px;
 }
 
-.upload-area{
-border:1px dashed #75603b;
-padding:30px 15px;
-min-height:180px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-gap:12px;
+h1 {
+  font:400 clamp(53px,8vw,86px)/.94 'Cormorant Garamond';
+  color:#6b5131;
+  letter-spacing:-1px;
 }
 
-.hand-icon{
-font-size:43px;
-color:var(--gold);
+h1 span {
+  display:inline-block;
+  color:var(--rich-gold);
+  font-style:italic;
+  background:linear-gradient(100deg,#9b7133,#d8b36c,#a77c3b);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
-.upload-area p{
-font-size:11px;
-color:var(--muted);
-line-height:1.8;
+.intro {
+  max-width:490px;
+  margin:22px auto 30px;
+  color:#877456;
+  font-size:13px;
+  line-height:2.1;
 }
 
-.actions{
-display:flex;
-gap:12px;
-justify-content:center;
-flex-wrap:wrap;
-margin-top:24px;
+/* RADIANT GOLDEN ORB */
+
+.orb-wrap {
+  width:210px;
+  height:210px;
+  margin:0 auto 28px;
+  position:relative;
+  display:grid;
+  place-items:center;
 }
 
-.btn{
-padding:16px 23px;
-border:1px solid var(--gold);
-background:var(--gold);
-color:#100e09;
-font:600 10px 'DM Sans';
-letter-spacing:2px;
-cursor:pointer;
-transition:.3s;
+.orb-halo {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:radial-gradient(circle,
+    #fff8dc 0%,
+    #f0d99e 27%,
+    #d4ad61 48%,
+    #d4ad6100 72%);
+  filter:blur(15px);
+  opacity:.9;
+  animation:orbPulse 5s ease-in-out infinite;
 }
 
-.btn.secondary{
-background:transparent;
-color:var(--gold);
+.orb {
+  width:145px;
+  height:145px;
+  position:relative;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 27%,
+      #fffef1 0%,
+      #fff0c5 13%,
+      #e8ca83 34%,
+      #c89b4d 58%,
+      #98703b 80%,
+      #6f502d 100%);
+  box-shadow:
+    inset -12px -15px 30px #805a2c55,
+    inset 8px 8px 24px #ffffffa8,
+    0 0 35px #d8b36b99,
+    0 0 85px #e7c98266;
+  animation:orbFloat 5s ease-in-out infinite;
 }
 
-.btn:hover{
-box-shadow:0 0 25px #d5b36b33;
-transform:translateY(-2px);
+.orb:before {
+  content:"";
+  position:absolute;
+  width:55px;
+  height:27px;
+  top:20px;
+  left:22px;
+  border-radius:50%;
+  background:#fff9e9;
+  opacity:.65;
+  filter:blur(13px);
+  transform:rotate(-35deg);
 }
 
-.btn:disabled{
-opacity:.5;
-cursor:wait;
-transform:none;
+.orb:after {
+  content:"✧";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff9df;
+  font:65px 'Cormorant Garamond';
+  text-shadow:0 0 18px #fff9d6;
 }
 
-input[type=file]{
-display:none;
+.orb-ring {
+  position:absolute;
+  width:190px;
+  height:190px;
+  border:1px solid #bd914577;
+  border-radius:50%;
+  transform:rotate(-22deg) scaleY(.38);
 }
 
-.preview{
-display:none;
-margin-top:25px;
+.orb-ring.second {
+  width:175px;
+  height:175px;
+  transform:rotate(35deg) scaleY(.38);
+  border-color:#d5b77999;
 }
 
-.preview img{
-max-width:100%;
-max-height:340px;
-object-fit:contain;
-border:1px solid #75603b;
+@keyframes orbFloat {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
 }
 
-.preview p{
-font-size:11px;
-color:var(--gold);
-margin:12px;
+@keyframes orbPulse {
+  0%,100% {opacity:.7;transform:scale(.96)}
+  50% {opacity:1;transform:scale(1.08)}
 }
 
-#scanStatus{
-display:none;
-color:var(--gold);
-font-size:11px;
-letter-spacing:2px;
-margin-top:24px;
+.hero-note {
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  padding:10px 20px;
+  margin:0 auto 35px;
+  border:1px solid #c7a76d77;
+  border-radius:40px;
+  color:#846638;
+  background:#fffaf0a8;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-.loader{
-width:28px;
-height:28px;
-border:2px solid #4e4028;
-border-top-color:var(--gold);
-border-radius:50%;
-animation:spin 1s linear infinite;
-margin:15px auto;
+.hero-note span {
+  color:var(--gold);
+  font-size:15px;
 }
 
-#readingResult{
-display:none;
-max-width:700px;
-margin:35px auto 0;
-padding:30px 25px;
-text-align:left;
-border:1px solid rgba(213,179,107,.4);
-background:linear-gradient(145deg,#11100d,#090908);
+/* UPLOAD PANEL */
+
+.panel {
+  max-width:570px;
+  margin:auto;
+  padding:34px 25px;
+  border:1px solid #c5a56c99;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffdf7,#f9f0df);
+  box-shadow:
+    0 18px 55px #8b6b3b1c,
+    inset 0 1px 0 #ffffff;
 }
 
-#readingResult h2{
-font:32px 'Cormorant Garamond';
-color:var(--gold2);
-margin-bottom:20px;
-text-align:center;
+.panel-title {
+  font:34px 'Cormorant Garamond';
+  color:#8e682f;
 }
 
-/* ===== PREMIUM FLOWING PALM READING TEXT ===== */
-
-#readingText{
-color:#fff4df;
-font-family:'Cormorant Garamond',serif;
-font-size:21px;
-font-weight:500;
-line-height:1.9;
-letter-spacing:.35px;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-text-shadow:0 0 12px rgba(213,179,107,.08);
-animation:softReveal 1.2s ease both;
+.panel-sub {
+  font-size:11px;
+  color:#907e61;
+  margin:9px 0 24px;
+  line-height:1.9;
 }
 
-@keyframes softReveal{
-from{
-opacity:0;
-transform:translateY(10px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
-.disclaimer{
-color:var(--muted);
-font-size:10px;
-line-height:1.8;
-margin-top:22px;
-padding-top:15px;
-border-top:1px solid #302718;
+.upload-area {
+  border:1px dashed #b99960;
+  border-radius:12px;
+  padding:30px 15px;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(145deg,#f8efd9,#fffdf7);
+  transition:.3s;
 }
 
-.tips{
-max-width:570px;
-margin:35px auto 0;
-text-align:left;
+.upload-area:hover {
+  border-color:#a77a35;
+  box-shadow:inset 0 0 30px #e7cf9b44;
 }
 
-.tips h3{
-font:23px 'Cormorant Garamond';
-color:var(--gold);
-margin-bottom:15px;
+.hand-icon {
+  font-size:43px;
+  color:#b28a49;
 }
 
-.tips p{
-font-size:11px;
-line-height:2;
-color:var(--muted);
-margin:6px 0;
+.upload-area p {
+  font-size:11px;
+  color:#907d60;
+  line-height:1.8;
 }
 
-footer{
-border-top:1px solid #302718;
-text-align:center;
-padding:22px;
-color:#746b5b;
-font-size:9px;
-letter-spacing:3px;
+.actions {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:23px;
 }
 
-@keyframes spin{
-to{transform:rotate(360deg)}
+.btn {
+  padding:16px 23px;
+  border:1px solid #b68b46;
+  border-radius:5px;
+  background:linear-gradient(110deg,#f1d69c,#d6b16b);
+  color:#49351e;
+  font:600 10px 'DM Sans';
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 16px #a77b3b22;
 }
 
-@media(max-width:600px){
-
-nav{
-padding:0 6%;
-height:70px;
+.btn.secondary {
+  background:transparent;
+  color:#8a662f;
+  border-color:#b99960;
+  box-shadow:none;
 }
 
-.navtag{
-font-size:8px;
+.btn:hover {
+  box-shadow:0 0 23px #c59b5544;
+  transform:translateY(-2px);
 }
 
-main{
-padding:55px 17px;
+.btn:disabled {
+  opacity:.5;
+  cursor:wait;
+  transform:none;
 }
 
-.panel{
-padding:26px 15px;
+input[type=file] {
+  display:none;
 }
 
-.btn{
-width:100%;
+.preview {
+  display:none;
+  margin-top:25px;
 }
 
-#readingResult{
-padding:24px 17px;
+.preview img {
+  max-width:100%;
+  max-height:340px;
+  object-fit:contain;
+  border:1px solid #b99960;
+  border-radius:8px;
 }
 
-#readingText{
-font-size:19px;
-line-height:1.85;
-letter-spacing:.25px;
+.preview p {
+  font-size:11px;
+  color:#997339;
+  margin:12px;
 }
-}
-</style>  </head>  <body>  <nav>
 
-  <div class="logo">    
-    <div class="mark">P</div>    
-    PALM LAB    
-  </div>    
-  <div class="navtag">THE ART OF DISCOVERY</div>    
-</nav>  <main>    <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>    <h1>Let's read<br><span>your palm.</span></h1>    <p class="intro">    
-    Place your palm in the spotlight. Upload a photograph or capture one directly with your camera to begin your personal palmistry experience.    
-  </p>    <section class="panel">  <div class="panel-title">Your palm, please.</div>    <p class="panel-sub">    
-  Choose a clear photograph of your open palm.<br>    
-  Keep your fingers naturally separated.    
-</p>    <div class="upload-area" id="dropArea">    
-  <div class="hand-icon">✧</div>    
-  <p>YOUR PALM PHOTO<br>JPG, PNG OR WEBP</p>      <label for="fileInput" class="btn secondary">    
-    CHOOSE PHOTO    
-  </label>      <input type="file" id="fileInput" accept="image/*">    
-</div>    <div class="actions">    
-  <button class="btn" id="cameraButton">OPEN CAMERA ↗</button>    
-</div>    <div class="preview" id="preview">      <img id="previewImage" alt="Your uploaded palm">      <p>PHOTO READY</p>      <button class="btn" id="analyzeButton">    
-    BEGIN PALM ANALYSIS ↗    
-  </button>      <button class="btn secondary" id="changeButton">    
-    CHANGE PHOTO    
-  </button>    </div>    <div id="scanStatus" role="status" aria-live="polite">    
-  <div class="loader"></div>    
-  ANALYSING YOUR PALM. PLEASE WAIT...    
-</div>    </section>    <section id="readingResult" aria-live="polite">  <h2>Your Palm Reading</h2>    <div id="readingText"></div>    <p class="disclaimer">    
-  Palmistry is a cultural and entertainment tradition, not a scientifically proven method of understanding personality or predicting the future. This reading is for entertainment only.    
-</p>    </section>    <section class="tips">  <h3>For the best reading</h3>    <p>✦ &nbsp; Use bright, even lighting.</p>    
-<p>✦ &nbsp; Show your complete palm and wrist.</p>    
-<p>✦ &nbsp; Keep fingers slightly separated.</p>    
-<p>✦ &nbsp; Keep the camera focused and avoid blurry images.</p>    </section>  </main>  <footer>    
-  PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS    
-</footer>  <script>    
-const fileInput = document.getElementById('fileInput');    
-const preview = document.getElementById('preview');    
-const previewImage = document.getElementById('previewImage');    
-const scanStatus = document.getElementById('scanStatus');    
-const analyzeButton = document.getElementById('analyzeButton');    
-const readingResult = document.getElementById('readingResult');    
-const readingText = document.getElementById('readingText');    let selectedFile = null;
+#scanStatus {
+  display:none;
+  color:#98702f;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:24px;
+}
+
+.loader {
+  width:28px;
+  height:28px;
+  border:2px solid #e4d5b8;
+  border-top-color:#ad813e;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin:15px auto;
+}
+
+/* PREMIUM READING EXPERIENCE */
+
+#readingResult {
+  display:none;
+  max-width:760px;
+  margin:40px auto 0;
+  padding:38px 35px;
+  text-align:left;
+  border:1px solid #c8a66c;
+  border-radius:15px;
+  background:linear-gradient(145deg,#fffdf8,#faf3e5);
+  box-shadow:0 18px 55px #8b6b3b1c;
+}
+
+#readingResult h2 {
+  font:38px 'Cormorant Garamond';
+  color:#9a7134;
+  margin-bottom:28px;
+  text-align:center;
+}
+
+#readingText {
+  color:#594832;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  font-weight:500;
+  line-height:1.95;
+  letter-spacing:.25px;
+  overflow-wrap:anywhere;
+  text-shadow:0 1px 1px #ffffff;
+  animation:softReveal 1.2s ease both;
+}
+
+.reading-chapter {
+  padding:20px 0;
+  border-bottom:1px solid #dfcda9;
+}
+
+.reading-chapter:first-child {
+  padding-top:0;
+}
+
+.reading-chapter:last-child {
+  border-bottom:0;
+}
+
+.reading-chapter h3 {
+  color:#a77a36;
+  font:600 25px 'Cormorant Garamond';
+  letter-spacing:.5px;
+  margin-bottom:10px;
+}
+
+.reading-chapter p {
+  color:#594832;
+  font:500 23px/1.95 'Cormorant Garamond',serif;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.reading-paragraph {
+  color:#594832;
+  font:500 23px/1.95 'Cormorant Garamond',serif;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:0 0 17px;
+}
+
+.disclaimer {
+  color:#928066;
+  font-size:10px;
+  line-height:1.9;
+  margin-top:24px;
+  padding-top:17px;
+  border-top:1px solid #dfcda9;
+}
+
+@keyframes softReveal {
+  from {
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TIPS */
+
+.tips {
+  max-width:570px;
+  margin:38px auto 0;
+  padding:25px 28px;
+  text-align:left;
+  border:1px solid #c8a66c77;
+  border-radius:12px;
+  background:#fffaf0a6;
+}
+
+.tips h3 {
+  font:27px 'Cormorant Garamond';
+  color:#98702f;
+  margin-bottom:15px;
+}
+
+.tips p {
+  font-size:11px;
+  line-height:2.2;
+  color:#897657;
+  margin:6px 0;
+}
+
+footer {
+  border-top:1px solid #c6a66d55;
+  background:#f8efdde0;
+  text-align:center;
+  padding:23px;
+  color:#8e7959;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+@media(max-width:600px) {
+  nav {
+    padding:0 6%;
+    height:70px;
+  }
+
+  .navtag {
+    font-size:8px;
+    letter-spacing:1.5px;
+  }
+
+  main {
+    padding:48px 17px 65px;
+  }
+
+  h1 {
+    font-size:62px;
+  }
+
+  .orb-wrap {
+    width:180px;
+    height:180px;
+  }
+
+  .orb {
+    width:125px;
+    height:125px;
+  }
+
+  .orb-ring {
+    width:165px;
+    height:165px;
+  }
+
+  .orb-ring.second {
+    width:155px;
+    height:155px;
+  }
+
+  .intro {
+    margin:20px auto 25px;
+  }
+
+  .panel {
+    padding:27px 15px;
+  }
+
+  .btn {
+    width:100%;
+  }
+
+  #readingResult {
+    padding:27px 19px;
+  }
+
+  #readingResult h2 {
+    font-size:33px;
+  }
+
+  #readingText,
+  .reading-chapter p,
+  .reading-paragraph {
+    font-size:21px;
+    line-height:1.85;
+  }
+
+  .reading-chapter h3 {
+    font-size:23px;
+  }
+
+  .tips {
+    padding:22px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="mark">P</div>
+    PALM LAB
+  </div>
+  <div class="navtag">THE ART OF DISCOVERY</div>
+</nav>
+
+<main>
+
+  <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>
+
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb-halo"></div>
+    <div class="orb-ring"></div>
+    <div class="orb-ring second"></div>
+    <div class="orb"></div>
+  </div>
+
+  <h1>Let's read<br><span>your palm.</span></h1>
+
+  <p class="intro">
+    Every palm tells a story. Discover the beautiful details hidden in your lines through a personal palmistry experience.
+  </p>
+
+  <div class="hero-note">
+    <span>✧</span>
+    A MOMENT OF SELF-DISCOVERY
+    <span>✧</span>
+  </div>
+
+  <section class="panel">
+
+    <div class="panel-title">Your palm, please.</div>
+
+    <p class="panel-sub">
+      Choose a clear photograph of your open palm.<br>
+      Keep your fingers naturally separated.
+    </p>
+
+    <div class="upload-area" id="dropArea">
+      <div class="hand-icon">✧</div>
+      <p>YOUR PALM PHOTO<br>JPG, PNG OR WEBP</p>
+
+      <label for="fileInput" class="btn secondary">
+        CHOOSE PHOTO
+      </label>
+
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="cameraButton">OPEN CAMERA ↗</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <img id="previewImage" alt="Your uploaded palm">
+      <p>PHOTO READY</p>
+
+      <button class="btn" id="analyzeButton">
+        BEGIN PALM ANALYSIS ↗
+      </button>
+
+      <button class="btn secondary" id="changeButton">
+        CHANGE PHOTO
+      </button>
+    </div>
+
+    <div id="scanStatus" role="status" aria-live="polite">
+      <div class="loader"></div>
+      ANALYSING YOUR PALM. PLEASE WAIT...
+    </div>
+
+  </section>
+
+  <section id="readingResult" aria-live="polite">
+    <h2>Your Palm Reading</h2>
+
+    <div id="readingText"></div>
+
+    <p class="disclaimer">
+      Palmistry is a cultural and entertainment tradition, not a scientifically proven method of understanding personality or predicting the future. This reading is for entertainment only.
+    </p>
+  </section>
+
+  <section class="tips">
+    <h3>For the best reading</h3>
+    <p>✦ &nbsp; Use bright, even lighting.</p>
+    <p>✦ &nbsp; Show your complete palm and wrist.</p>
+    <p>✦ &nbsp; Keep fingers slightly separated.</p>
+    <p>✦ &nbsp; Keep the camera focused and avoid blurry images.</p>
+  </section>
+
+</main>
+
+<footer>
+  PALM LAB © 2026 &nbsp; · &nbsp; MADE FOR THE CURIOUS
+</footer>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const previewImage = document.getElementById('previewImage');
+const scanStatus = document.getElementById('scanStatus');
+const analyzeButton = document.getElementById('analyzeButton');
+const readingResult = document.getElementById('readingResult');
+const readingText = document.getElementById('readingText');
+
+let selectedFile = null;
 
 function showImage(file) {
-if (!file || !file.type.startsWith('image/')) {
-alert('Please choose a valid image.');
-return;
-}
+  if (!file || !file.type.startsWith('image/')) {
+    alert('Please choose a valid image.');
+    return;
+  }
 
-if (file.size > 5 * 1024 * 1024) {
-alert('Please choose an image smaller than 5 MB.');
-return;
-}
+  if (file.size > 5 * 1024 * 1024) {
+    alert('Please choose an image smaller than 5 MB.');
+    return;
+  }
 
-selectedFile = file;
-previewImage.src = URL.createObjectURL(file);
-preview.style.display = 'block';
-scanStatus.style.display = 'none';
-readingResult.style.display = 'none';
+  selectedFile = file;
+  previewImage.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+  scanStatus.style.display = 'none';
+  readingResult.style.display = 'none';
 }
 
 fileInput.addEventListener('change', e => {
-if (e.target.files[0]) showImage(e.target.files[0]);
+  if (e.target.files[0]) showImage(e.target.files[0]);
 });
 
 document.getElementById('cameraButton').addEventListener('click', () => {
-const cameraInput = document.createElement('input');
-cameraInput.type = 'file';
-cameraInput.accept = 'image/*';
-cameraInput.setAttribute('capture', 'environment');
+  const cameraInput = document.createElement('input');
+  cameraInput.type = 'file';
+  cameraInput.accept = 'image/*';
+  cameraInput.setAttribute('capture', 'environment');
 
-cameraInput.addEventListener('change', e => {
-if (e.target.files[0]) showImage(e.target.files[0]);
-});
+  cameraInput.addEventListener('change', e => {
+    if (e.target.files[0]) showImage(e.target.files[0]);
+  });
 
-cameraInput.click();
+  cameraInput.click();
 });
 
 document.getElementById('changeButton').addEventListener('click', () => {
-fileInput.click();
+  fileInput.click();
 });
+
+/* PRESENTATION ONLY: FORMAT THE READING INTO CHAPTERS */
+
+function displayReading(value) {
+  readingText.replaceChildren();
+
+  const content = String(value || '').trim();
+  const lines = content.split(/\r?\n/);
+
+  let currentChapter = null;
+  let currentParagraph = [];
+
+  function addParagraph() {
+    const text = currentParagraph.join('\n').trim();
+
+    if (text) {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'reading-paragraph';
+      paragraph.textContent = text;
+
+      if (currentChapter) {
+        currentChapter.appendChild(paragraph);
+      } else {
+        readingText.appendChild(paragraph);
+      }
+    }
+
+    currentParagraph = [];
+  }
+
+  function isHeading(line) {
+    const trimmed = line.trim();
+
+    return (
+      /^#{1,3}\s+/.test(trimmed) ||
+      /^\*\*.+\*\*$/.test(trimmed) ||
+      /^[A-Z][A-Z\s&'-]{2,45}:?$/.test(trimmed)
+    );
+  }
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      addParagraph();
+      return;
+    }
+
+    if (isHeading(trimmed)) {
+      addParagraph();
+
+      const heading = trimmed
+        .replace(/^#{1,3}\s+/, '')
+        .replace(/^\*\*/, '')
+        .replace(/\*\*$/, '')
+        .replace(/:$/, '')
+        .trim();
+
+      currentChapter = document.createElement('section');
+      currentChapter.className = 'reading-chapter';
+
+      const title = document.createElement('h3');
+      title.textContent = heading;
+
+      currentChapter.appendChild(title);
+      readingText.appendChild(currentChapter);
+    } else {
+      currentParagraph.push(line);
+    }
+  });
+
+  addParagraph();
+}
 
 analyzeButton.addEventListener('click', async () => {
-if (!selectedFile) {
-alert('Please choose a palm photo first.');
-return;
-}
+  if (!selectedFile) {
+    alert('Please choose a palm photo first.');
+    return;
+  }
 
-analyzeButton.disabled = true;
-analyzeButton.textContent = 'ANALYSING...';
-scanStatus.style.display = 'block';
-readingResult.style.display = 'none';
-scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
+  analyzeButton.disabled = true;
+  analyzeButton.textContent = 'ANALYSING...';
+  scanStatus.style.display = 'block';
+  readingResult.style.display = 'none';
+  scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
 
-try {
-const formData = new FormData();
-formData.append('image', selectedFile);
+  try {
+    const formData = new FormData();
+    formData.append('image', selectedFile);
 
-const response = await fetch('/api/analyze', {    
-  method: 'POST',    
-  body: formData    
-});    
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      body: formData
+    });
 
-const data = await response.json();    
+    const data = await response.json();
 
-if (!response.ok || !data.success) {    
-  throw new Error(data.error || 'Analysis failed. Please try again.');    
-}    
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Analysis failed. Please try again.');
+    }
 
-readingText.textContent =    
-  typeof data.reading === 'string'    
-    ? data.reading    
-    : JSON.stringify(data.reading, null, 2);    
+    const result = typeof data.reading === 'string'
+      ? data.reading
+      : JSON.stringify(data.reading, null, 2);
 
-readingResult.style.display = 'block';    
-readingResult.scrollIntoView({behavior:'smooth',block:'start'});
+    displayReading(result);
 
-} catch (error) {
-alert(error.message || 'Something went wrong. Please try again.');
-} finally {
-scanStatus.style.display = 'none';
-analyzeButton.disabled = false;
-analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
-}
+    readingResult.style.display = 'block';
+    readingResult.scrollIntoView({behavior:'smooth',block:'start'});
+
+  } catch (error) {
+    alert(error.message || 'Something went wrong. Please try again.');
+  } finally {
+    scanStatus.style.display = 'none';
+    analyzeButton.disabled = false;
+    analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
+  }
 });
-</script>  </body>
+</script>
 
-</html> 
+</body>
+</html>
