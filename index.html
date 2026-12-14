@@ -226,7 +226,7 @@ input[type=file]{
   text-align:center;
 }
 
-/* ===== SOFT, FLUFFY & GENTLY WAVY RESULT FONT ===== */
+/* FLUFFY, SOFT AND READABLE RESULT FONT */
 
 #readingText{
   color:#fff4df;
@@ -475,7 +475,38 @@ document.getElementById('changeButton').addEventListener('click', () => {
   fileInput.click();
 });
 
+/* CLEAN MARKDOWN FROM AI READING */
+
+function cleanReading(text) {
+
+  return text
+
+    // Remove bold and italic Markdown
+    .replace(/\*\*(.*?)\*\*/gs, '$1')
+    .replace(/__(.*?)__/gs, '$1')
+    .replace(/\*(.*?)\*/gs, '$1')
+    .replace(/_(.*?)_/gs, '$1')
+
+    // Remove Markdown headings
+    .replace(/^#{1,6}\s*/gm, '')
+
+    // Convert bullet points into clean bullets
+    .replace(/^\s*[-*+]\s+/gm, '• ')
+
+    // Remove Markdown blockquotes
+    .replace(/^\s*>\s?/gm, '')
+
+    // Remove Markdown horizontal separators
+    .replace(/^\s*[-*_]{3,}\s*$/gm, '')
+
+    // Clean excessive empty lines
+    .replace(/\n{3,}/g, '\n\n')
+
+    .trim();
+}
+
 analyzeButton.addEventListener('click', async () => {
+
   if (!selectedFile) {
     alert('Please choose a palm photo first.');
     return;
@@ -485,9 +516,14 @@ analyzeButton.addEventListener('click', async () => {
   analyzeButton.textContent = 'ANALYSING...';
   scanStatus.style.display = 'block';
   readingResult.style.display = 'none';
-  scanStatus.scrollIntoView({behavior:'smooth',block:'center'});
+
+  scanStatus.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
 
   try {
+
     const formData = new FormData();
     formData.append('image', selectedFile);
 
@@ -502,20 +538,32 @@ analyzeButton.addEventListener('click', async () => {
       throw new Error(data.error || 'Analysis failed. Please try again.');
     }
 
-    readingText.textContent =
-      typeof data.reading === 'string'
-        ? data.reading
-        : JSON.stringify(data.reading, null, 2);
+    // CLEAN AND DISPLAY THE RESULT
+    const rawReading = typeof data.reading === 'string'
+      ? data.reading
+      : JSON.stringify(data.reading, null, 2);
+
+    const cleanResult = cleanReading(rawReading);
+
+    readingText.textContent = cleanResult;
 
     readingResult.style.display = 'block';
-    readingResult.scrollIntoView({behavior:'smooth',block:'start'});
+
+    readingResult.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
 
   } catch (error) {
+
     alert(error.message || 'Something went wrong. Please try again.');
+
   } finally {
+
     scanStatus.style.display = 'none';
     analyzeButton.disabled = false;
     analyzeButton.textContent = 'BEGIN PALM ANALYSIS ↗';
+
   }
 });
 </script>
